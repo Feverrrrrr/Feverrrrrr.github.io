@@ -1,1046 +1,834 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>请假得劲得劲 - 计时挑战版</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-        }
-        
-        body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            padding: 20px;
-            color: #333;
-            position: relative;
-            overflow-x: hidden;
-        }
-        
-        .header {
-            text-align: center;
-            margin-top: 20px;
-            padding: 20px;
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            border: 2px dashed #4a90e2;
-            max-width: 900px;
-            width: 90%;
-            z-index: 10;
-        }
-        
-        h1 {
-            font-size: 2.8rem;
-            color: #4a90e2;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-            margin-bottom: 10px;
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            color: #666;
-            font-weight: 500;
-        }
-        
-        .game-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            max-width: 900px;
-        }
-        
-        .stats-container {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        .stat-box {
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 15px 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            flex: 1;
-            min-width: 200px;
-            text-align: center;
-        }
-        
-        .stat-title {
-            font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 8px;
-        }
-        
-        .stat-value {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #4a90e2;
-        }
-        
-        .timer-value {
-            color: #e63946;
-        }
-        
-        .escape-value {
-            color: #ef476f;
-        }
-        
-        .emoji-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 20px 0;
-            position: relative;
-            height: 280px;
-            width: 100%;
-            z-index: 10;
-        }
-        
-        .emoji-wrapper {
-            position: relative;
-            width: 200px;
-            height: 200px;
-            margin-bottom: 20px;
-        }
-        
-        .emoji-face {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.8s ease, transform 0.5s ease;
-            background-color: #ffd166;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-        }
-        
-        .neutral {
-            opacity: 1;
-            z-index: 3;
-        }
-        
-        .happy {
-            opacity: 0;
-            z-index: 2;
-            background-color: #ffd166;
-        }
-        
-        .sad {
-            opacity: 0;
-            z-index: 1;
-            background-color: #a9c9e6;
-        }
-        
-        .eye {
-            width: 30px;
-            height: 30px;
-            background-color: #333;
-            border-radius: 50%;
-            margin: 0 15px;
-        }
-        
-        .eyes {
-            display: flex;
-            margin-top: 40px;
-            margin-bottom: 20px;
-        }
-        
-        .mouth {
-            width: 80px;
-            height: 20px;
-            background-color: #333;
-            border-radius: 0 0 40px 40px;
-            transition: all 0.5s ease;
-        }
-        
-        .happy .mouth {
-            width: 100px;
-            height: 50px;
-            border-radius: 0 0 100px 100px;
-            background-color: #e63946;
-        }
-        
-        .sad .mouth {
-            width: 100px;
-            height: 20px;
-            border-radius: 40px 40px 0 0;
-            background-color: #4a90e2;
-        }
-        
-        .happy .eye, .sad .eye {
-            position: relative;
-        }
-        
-        .happy .eye::after {
-            content: '';
-            position: absolute;
-            top: -5px;
-            left: 5px;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.7);
-        }
-        
-        .sad .eye {
-            background-color: #4a90e2;
-        }
-        
-        .emoji-label {
-            font-size: 1.4rem;
-            color: #4a4a4a;
-            margin-top: 20px;
-            padding: 10px 20px;
-            background-color: rgba(255, 255, 255, 0.8);
-            border-radius: 50px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-        
-        .button-container {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin: 20px 0;
-            flex-wrap: wrap;
-            width: 100%;
-            max-width: 800px;
-            position: relative;
-            min-height: 120px;
-            z-index: 10;
-        }
-        
-        .button {
-            padding: 18px 45px;
-            font-size: 1.5rem;
-            font-weight: 600;
-            border: none;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-            position: relative;
-            overflow: hidden;
-            z-index: 20;
-        }
-        
-        .button::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 5px;
-            height: 5px;
-            background: rgba(255, 255, 255, 0.5);
-            opacity: 0;
-            border-radius: 100%;
-            transform: scale(1, 1) translate(-50%);
-            transform-origin: 50% 50%;
-        }
-        
-        .button:focus:not(:active)::after {
-            animation: ripple 1s ease-out;
-        }
-        
-        @keyframes ripple {
-            0% {
-                transform: scale(0, 0);
-                opacity: 0.5;
-            }
-            100% {
-                transform: scale(30, 30);
-                opacity: 0;
-            }
-        }
-        
-        .agree-btn {
-            background: linear-gradient(135deg, #06d6a0 0%, #0cb48a 100%);
-            color: white;
-            position: relative;
-            z-index: 20;
-        }
-        
-        .agree-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px rgba(6, 214, 160, 0.3);
-            background: linear-gradient(135deg, #05c293 0%, #0aa078 100%);
-        }
-        
-        .reject-btn {
-            background: linear-gradient(135deg, #ef476f 0%, #e63946 100%);
-            color: white;
-            transition: all 0.3s ease, left 0.5s ease, top 0.5s ease;
-            position: absolute;
-            z-index: 20;
-        }
-        
-        .reject-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px rgba(239, 71, 111, 0.3);
-            background: linear-gradient(135deg, #e43c5c 0%, #d32f3e 100%);
-        }
-        
-        .leaderboard-container {
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 25px;
-            border-radius: 20px;
-            margin-top: 20px;
-            max-width: 900px;
-            width: 90%;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            border: 2px solid #4a90e2;
-            z-index: 10;
-        }
-        
-        .leaderboard-title {
-            font-size: 1.8rem;
-            color: #4a90e2;
-            text-align: center;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        
-        .leaderboard-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 1.1rem;
-        }
-        
-        .leaderboard-table th {
-            background-color: #4a90e2;
-            color: white;
-            padding: 15px;
-            text-align: left;
-        }
-        
-        .leaderboard-table td {
-            padding: 12px 15px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .leaderboard-table tr:nth-child(even) {
-            background-color: rgba(74, 144, 226, 0.05);
-        }
-        
-        .leaderboard-table tr:hover {
-            background-color: rgba(74, 144, 226, 0.1);
-        }
-        
-        .rank-badge {
-            display: inline-block;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background-color: #ffd166;
-            color: #333;
-            text-align: center;
-            line-height: 30px;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-        
-        .rank-1 .rank-badge {
-            background-color: #ffd700;
-        }
-        
-        .rank-2 .rank-badge {
-            background-color: #c0c0c0;
-        }
-        
-        .rank-3 .rank-badge {
-            background-color: #cd7f32;
-        }
-        
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .modal-content {
-            background-color: white;
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            max-width: 500px;
-            width: 90%;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-            animation: popup 0.5s ease;
-        }
-        
-        @keyframes popup {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        
-        .modal h2 {
-            color: #06d6a0;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-        
-        .modal p {
-            font-size: 1.4rem;
-            color: #555;
-            margin-bottom: 30px;
-        }
-        
-        .modal-btn {
-            padding: 12px 35px;
-            font-size: 1.2rem;
-            background-color: #4a90e2;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .modal-btn:hover {
-            background-color: #3a7bc8;
-            transform: translateY(-3px);
-        }
-        
-        .instructions {
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 15px 25px;
-            border-radius: 15px;
-            margin-top: 20px;
-            max-width: 900px;
-            width: 90%;
-            text-align: center;
-            font-size: 1.1rem;
-            color: #666;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            z-index: 10;
-        }
-        
-        .highlight {
-            color: #e63946;
-            font-weight: 600;
-        }
-        
-        .footer {
-            margin-top: 20px;
-            color: #888;
-            font-size: 0.9rem;
-            text-align: center;
-            z-index: 10;
-        }
-        
-        .move-counter {
-            position: absolute;
-            top: 10px;
-            right: 20px;
-            background-color: rgba(239, 71, 111, 0.9);
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-            z-index: 10;
-        }
-        
-        .escape-message {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background-color: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 10px;
-            font-size: 1.5rem;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-            z-index: 30;
-        }
-        
-        .timer-bar {
-            width: 100%;
-            height: 10px;
-            background-color: #eee;
-            border-radius: 5px;
-            margin-top: 10px;
-            overflow: hidden;
-        }
-        
-        .timer-progress {
-            height: 100%;
-            background: linear-gradient(to right, #06d6a0, #4a90e2, #ef476f);
-            width: 100%;
-            transition: width 1s linear;
-        }
-        
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.2rem;
-            }
-            
-            .stats-container {
-                flex-direction: column;
-            }
-            
-            .stat-box {
-                min-width: 100%;
-            }
-            
-            .button-container {
-                flex-direction: column;
-                align-items: center;
-                gap: 20px;
-                min-height: 200px;
-            }
-            
-            .button {
-                width: 80%;
-            }
-            
-            .emoji-wrapper {
-                width: 180px;
-                height: 180px;
-            }
-            
-            .reject-btn {
-                position: absolute;
-            }
-            
-            .leaderboard-container {
-                padding: 15px;
-            }
-            
-            .leaderboard-table {
-                font-size: 0.9rem;
-            }
-            
-            .leaderboard-table th, 
-            .leaderboard-table td {
-                padding: 8px 10px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f2e9">
+<title>请个假 · Fever 游戏作品集</title>
+<style>
+:root{color-scheme:light;--bg:#f4f2e9;--paper:#fffcf5;--ink:#1e332c;--dim:#50625a;--line:#d9ded0;--green:#24503f;--green-ink:#294c3b;--rust:#993e36;--rust-dark:#7f312b;--mint:#e4eee1;--lift:0 12px 35px #2032290b;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 18% 0%,#e5eddf 0,transparent 44%),var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55;min-height:100svh}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #527f67;outline-offset:4px}
+a{color:inherit}
+.wrap{width:min(1180px,calc(100% - 42px));margin-inline:auto}
+.top{border-bottom:1px solid #52685329}
+.topbar,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar{min-height:58px}
+.back{display:inline-flex;align-items:center;gap:.63em;text-decoration:none;font-size:.85rem;font-weight:750;min-height:44px}
+.back:hover .back-label{text-decoration:underline;text-underline-offset:4px}
+.identity{font:700 .72rem var(--mono);letter-spacing:.13em;color:var(--green)}
+.intro{margin:clamp(28px,4vw,52px) 0 23px;text-align:center}
+.kicker{margin:0;color:var(--green);font:700 .72rem var(--mono);letter-spacing:.15em;display:flex;justify-content:center;align-items:center;gap:8px}
+.kicker::before{content:"";width:16px;height:2px;background:#6b8a6b}
+h1,h2,p{margin:0}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font-size:clamp(3.1rem,7vw,4.9rem);font-weight:900;line-height:1.02;letter-spacing:-.04em;margin:8px 0 9px}
+.subtitle{color:var(--dim);font-size:clamp(.82rem,2vw,1rem)}
+.layout{display:grid;grid-template-columns:minmax(166px,1fr) minmax(0,2.55fr) minmax(166px,1fr);grid-template-rows:auto;align-items:start;gap:15px}
+.stage,.hud,.records{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--lift);min-width:0}
+.stage{grid-column:2;grid-row:1;position:relative;padding:clamp(18px,3.8vw,37px);background-color:var(--paper);background-image:radial-gradient(#4f775918 1px,transparent 1px);background-size:13px 13px}
+.paperhead,.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.paper-id,.panel-meta{color:var(--dim);font:650 .68rem var(--mono);letter-spacing:.06em}
+.paper-title{font-size:clamp(1.09rem,2.5vw,1.42rem);letter-spacing:.035em;margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:1px 8px;border-radius:6px;border:1px solid #ccdbcb;background:#e9f1e7;color:var(--green);white-space:nowrap;font-size:.69rem;font-weight:760}
+.status::before{content:"";background:currentColor;width:5px;height:5px;border-radius:50%}
+.status[data-state="active"]{color:#8c3c2d;border-color:#e6c9bd;background:#f8ece1}
+.patient{text-align:center;margin:4px auto 17px;position:relative}
+.art{display:block;width:clamp(220px,29vw,322px);height:auto;margin:0 auto;overflow:visible}
+#face-skin{fill:url(#mochi-fill)}
+#face-tears{opacity:0}
+.quote{font-weight:800;line-height:1.4;margin-top:5px;font-size:clamp(.91rem,2vw,1.16rem)}
+.reaction{color:var(--dim);margin-top:3px;font-size:.8rem;min-height:1.4em}
+.actions{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(38px,6vw,84px);max-width:472px;margin-inline:auto}
+.stamp{border-radius:11px;min-height:53px;min-width:0;width:100%;padding:8px 9px;display:inline-flex;justify-content:center;align-items:center;gap:.5em;font-weight:810;font-size:.96rem;cursor:pointer;touch-action:manipulation;transition:background-color .16s,box-shadow .16s}
+.stamp svg,.back svg{width:19px;height:19px;flex:none}
+.agree{border:1px solid #b5c8b9;background:#e6eee4;color:#224732}
+.agree:hover{background:#d7e7d7}
+.reject{background:var(--rust);border:1px solid var(--rust-dark);color:#fff9ef;box-shadow:0 3px 0 #692e28}
+.reject:hover{background:var(--rust-dark)}
+.stamp:active{box-shadow:none}
+.reject-slot{min-height:53px;min-width:0}
+.reject.is-roaming{position:fixed;z-index:9;inset:auto;width:var(--run-width,142px);margin:0;transition:background-color .16s;box-shadow:0 4px 17px #6d2c2850}
+.reject[data-ink="2"]{--rust:#7c4053;--rust-dark:#653141}
+.reject[data-ink="3"]{--rust:#584675;--rust-dark:#443557}
+.hud{padding:15px;grid-column:1;grid-row:1}
+.hud .panel-head h2,.records .panel-head h2{font-size:.97rem;letter-spacing:.02em}
+.hud .panel-head,.records .panel-head{align-items:center}
+.timer-row{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.timer{font:760 clamp(2.15rem,4vw,3.15rem)/1.08 var(--mono);letter-spacing:-.076em;color:var(--green);margin:8px 0 5px;font-variant-numeric:tabular-nums}
+.timer-row span{color:var(--dim);font-size:.74rem}
+.hud[data-urgent="true"] .timer{color:var(--rust)}
+.timer-bar{position:relative;height:5px;border-radius:9px;background:#e3e9de;overflow:hidden;margin-bottom:13px}
+.timer-progress{height:100%;background:#648c70;border-radius:inherit;transform:scaleX(1);transform-origin:left center;transition:transform .25s linear}
+.hud[data-urgent="true"] .timer-progress{background:var(--rust)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.metric{display:flex;flex-direction:column;gap:2px;padding:7px 8px;background:#f0f3ea;border-radius:8px;color:var(--dim);font-size:.7rem}
+.metric strong{color:var(--ink);font:750 1.16rem var(--mono)}
+.records{padding:15px;grid-column:3;grid-row:1}
+.rule-note {
+  grid-column:3; grid-row:1; position:relative; isolation:isolate; min-width:0;
+  background:#fff6de; color:#483d2e; padding:18px 13px 15px;
+  border:1.7px solid #92734d; border-radius:15px 12px 17px 11px;
+  box-shadow:3px 4px 0 #d5c8ab;
+}
+.rule-note::before {
+  content:""; position:absolute; z-index:-1; inset:4px 5px 5px 4px;
+  border:1px dashed #b09367; border-radius:12px 8px 14px 7px; pointer-events:none;
+}
+.rule-note::after {
+  content:""; position:absolute; pointer-events:none; width:56px; height:15px;
+  top:-7px; right:14px; transform:rotate(9deg);
+  background:repeating-linear-gradient(120deg,#99ae827a 0 4px,#cbd3a9b0 4px 9px);
+  clip-path:polygon(2% 0,100% 4%,95% 29%,100% 49%,95% 76%,99% 98%,0 100%,5% 68%,0 47%,5% 21%);
+}
+.rule-note[hidden],.records[hidden]{display:none}
+.rule-head{display:flex;align-items:center;gap:6px;line-height:1.2}
+.rule-head h2{font-size:1.02rem;font-weight:850;letter-spacing:.035em}
+.rule-head svg{width:24px;height:24px;flex:none;color:#9b5844}
+.rule-list{list-style:none;counter-reset:rule;margin:10px 0 0;padding:0}
+.rule-list li{counter-increment:rule;display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:start;padding:7px 0;border-top:1px dashed #c8b391;font-size:.79rem;line-height:1.48}
+.rule-list li::before{content:counter(rule);text-align:center;font:700 .7rem/19px var(--mono);width:19px;height:21px;border:1px solid #a28660;border-radius:7px 5px 7px 4px;color:#664d32;background:#fff9ea;transform:rotate(-7deg)}
+.rule-list li:nth-child(even)::before{transform:rotate(6deg)}
+.rule-list strong{font-weight:800;color:#624334}
+.record-tip{color:var(--dim);font-size:.72rem;margin-top:9px}
+.records .panel-meta{font-family:inherit;letter-spacing:0;white-space:nowrap}
+table{border-collapse:collapse;width:100%;text-align:left;margin-top:8px;font-variant-numeric:tabular-nums;font-size:.76rem}
+th,td{padding:7px 3px;border-bottom:1px solid #e7eade}
+th{font-size:.69rem;font-weight:720;color:var(--dim)}
+th:first-child,td:first-child{width:17%}
+th:nth-child(2),td:nth-child(2){width:21%}
+td:last-child{color:var(--dim)}
+tr:last-child td{border-bottom:0}
+tr:first-child td:nth-child(2){color:var(--green);font-weight:800}
+.empty{text-align:center;color:var(--dim);padding:17px 4px!important}
+.foot{border-top:1px solid var(--line);margin-top:26px;padding-block:15px 20px;color:var(--dim);font-size:.73rem;flex-wrap:wrap}
+.hit-note{position:absolute;left:50%;width:max-content;max-width:94%;bottom:2%;transform:translate(-50%,30%);z-index:2;background:#233b30;color:#fffcf5;border-radius:100px;padding:5px 11px;font-size:.75rem;font-weight:750;opacity:0;transition:opacity .16s,transform .16s;pointer-events:none}
+.hit-note.show{opacity:1;transform:translate(-50%,0)}
+.result{width:min(360px,calc(100% - 30px));padding:24px;border:1px solid var(--line);border-radius:18px;text-align:center;background:var(--paper);color:var(--ink);box-shadow:0 24px 80px #1a322c40}
+.result::backdrop{background:#1d302ba3}
+.result-badge{display:inline-block;margin:0 0 10px;border:2px solid currentColor;border-radius:5px;padding:3px 13px;transform:rotate(-8deg);font-weight:850;letter-spacing:.14em;color:var(--green)}
+.result[data-kind="time"] .result-badge{color:var(--rust)}
+.result h2{font-size:1.43rem;line-height:1.3}
+.result-note{font-size:.88rem;color:var(--dim);margin-top:5px}
+.result-number{font:800 3.5rem/1 var(--mono);margin-top:12px;color:var(--green)}
+.result-label{color:var(--dim);font-size:.76rem;margin:3px 0 15px}
+.replay{border:0;background:var(--green);color:#fffdf5;width:100%}
+.replay:hover{background:#183b2c}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.talk {
+  position:relative; isolation:isolate;
+  max-width:472px; margin:14px auto 0; padding:9px 14px 10px;
+  background:#fff7db; border:1.5px solid #7a6346; border-radius:13px 17px 12px 16px;
+  box-shadow:2px 3px 0 #ddcdb3; text-align:left;
+}
+.talk::before{content:"";position:absolute;width:13px;height:13px;left:27px;top:-7px;background:inherit;border-left:1.5px solid #7a6346;border-top:1.5px solid #7a6346;transform:skew(-8deg) rotate(45deg);z-index:-1}
+.talk::after{content:"";position:absolute;right:10px;top:-5px;width:42px;height:12px;transform:rotate(8deg);background:repeating-linear-gradient(125deg,#d5a44b80 0 3px,#f4d69c9a 3px 7px);border-radius:2px;pointer-events:none}
+.talk-head{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.talk-name{font:800 .84rem "KaiTi","STKaiti","Noto Sans SC",system-ui;color:#5e452e}
+.talk-index{color:#715e43;font:750 .65rem var(--mono);letter-spacing:.06em;white-space:nowrap}
+.talk p{font-size:.84rem;line-height:1.45;margin-top:3px;color:#4b3a28}
+.stage[data-actor="cat"] .talk{background:#e9ecff}
+.stage[data-actor="bird"] .talk{background:#ffe8dd}
+.stage[data-actor="chief"] .talk{background:#f0e5fa}
+.art [hidden],.modal-next[hidden]{display:none}
+.goal-strip{height:4px;overflow:hidden;border-radius:5px;background:#dce6d9;margin-top:2px}
+.goal-fill{display:block;width:100%;height:100%;background:#648c70;transform-origin:left;transform:scaleX(0);transition:transform .18s ease}
+.result[data-kind="deny"] .result-badge,.result[data-kind="complete"] .result-badge{color:var(--rust)}
+.modal-next{margin-bottom:8px}
+.result .retry-secondary{background:#edf0e7;color:var(--green);border:1px solid #cedbca}
+.mode-entry {border:1px solid #94ab97;border-radius:100px;background:#e6eee4;color:var(--green);font-size:.77rem;font-weight:750;min-height:36px;padding:5px 12px;cursor:pointer}
+.mode-entry:hover:not(:disabled){background:#d8e6d8}
+.mode-entry:disabled{opacity:.48;cursor:default}
+.mode-entry[hidden],.identity[hidden],.goal-strip[hidden],.picker-story[hidden]{display:none}
+.picker{width:min(425px,calc(100% - 28px));text-align:left}
+.picker h2{font-size:1.44rem}
+.picker-copy{color:var(--dim);font-size:.84rem;margin:5px 0 14px}
+.picker-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick-card{font:inherit;color:#263d31;text-align:left;border:1px solid #cbd9c8;background:#f1f5e8;border-radius:11px;padding:9px 10px;min-height:65px;cursor:pointer}
+.pick-card:hover{border-color:#789681;background:#e4eee2}
+.pick-card strong,.pick-card small{display:block}
+.pick-card small{font-size:.71rem;color:#4f6255;margin-top:2px}
+.pick-card:nth-child(2){background:#f0eafa;border-color:#ddd0e9}
+.pick-card:nth-child(3){background:#fff1df;border-color:#ecd4ba}
+.pick-card:nth-child(4){background:#f4e8fa;border-color:#e8cfec}
+.pick-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}
+.picker-story,.picker-close{min-height:44px;border:0;background:none;color:var(--green);font-size:.82rem;font-weight:750;cursor:pointer;padding:0 4px}
+.picker-close{margin-inline-start:auto}
+@media(max-width:790px){
+  .wrap{width:calc(100% - 24px)}
+  .intro{margin:17px 0 12px}
+  .topbar{min-height:49px}
+  h1{margin:5px 0 6px}
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px}
+  .stage,.hud,.records,.rule-note{grid-column:1;grid-row:auto;border-radius:14px}
+  .rule-note{margin-top:4px}
+  .hud{grid-row:1;display:grid;grid-template-columns:.95fr 1.25fr;gap:0 9px;align-items:start;padding:10px 12px}
+  .hud .panel-head{grid-column:1;align-self:start}
+  .hud .panel-head :is(h2,.panel-meta){font-size:.68rem}
+  .hud .panel-meta{display:none}
+  .timer-row{grid-column:1;justify-content:flex-start}
+  .timer{font-size:1.65rem;margin:2px 0 3px}
+  .timer-bar{grid-column:1;margin:0;align-self:end}
+  .stats{grid-column:2;grid-row:1/span 3;align-self:stretch}
+  .metric{justify-content:center;padding:4px 5px;gap:3px;white-space:nowrap;text-align:center}
+  .stage{padding:13px 12px}
+  .patient{margin:0 auto 10px}
+  .art{width:clamp(130px,44vw,207px)}
+  .talk{margin-top:12px;padding:7px 9px 8px}
+  .talk p{font-size:.76rem}
+  .talk-name{font-size:.78rem}
+  .quote{margin-top:3px}
+  .reaction{margin-top:1px;font-size:.75rem}
+  .actions{gap:clamp(22px,8vw,38px)}
+  .records{padding:14px 12px}
+}
+@media(max-width:360px){.timer-row span{display:none}.status{font-size:.65rem}.stamp{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <div class="move-counter" id="move-counter">逃跑次数: 0</div>
-    
-    <div class="header">
-        <h1>我今天不得劲，想请假得劲得劲</h1>
-        <p class="subtitle">计时挑战：在30秒内点击尽可能多的"拒绝"按钮！</p>
-    </div>
-    
-    <div class="game-container">
-        <div class="stats-container">
-            <div class="stat-box">
-                <div class="stat-title">计时器</div>
-                <div class="stat-value timer-value" id="timer">30秒</div>
-                <div class="timer-bar">
-                    <div class="timer-progress" id="timer-progress"></div>
-                </div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-title">本局逃跑次数</div>
-                <div class="stat-value escape-value" id="current-escapes">0</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-title">最高记录</div>
-                <div class="stat-value" id="best-score">0</div>
-            </div>
-        </div>
-        
-        <div class="emoji-container">
-            <div class="emoji-wrapper">
-                <div class="emoji-face neutral" id="neutral-face">
-                    <div class="eyes">
-                        <div class="eye"></div>
-                        <div class="eye"></div>
-                    </div>
-                    <div class="mouth"></div>
-                </div>
-                <div class="emoji-face happy" id="happy-face">
-                    <div class="eyes">
-                        <div class="eye"></div>
-                        <div class="eye"></div>
-                    </div>
-                    <div class="mouth"></div>
-                </div>
-                <div class="emoji-face sad" id="sad-face">
-                    <div class="eyes">
-                        <div class="eye"></div>
-                        <div class="eye"></div>
-                    </div>
-                    <div class="mouth"></div>
-                </div>
-            </div>
-            <div class="emoji-label" id="emoji-label">等待挑战开始</div>
-        </div>
-        
-        <div class="button-container">
-            <button class="button agree-btn" id="agree-btn">
-                <i class="fas fa-check-circle"></i> 同意请假
-            </button>
-            <button class="button reject-btn" id="reject-btn">
-                <i class="fas fa-times-circle"></i> 拒绝请假
-            </button>
-        </div>
-        
-        <div class="instructions">
-            <p><span class="highlight">游戏规则：</span>第一次点击"拒绝"按钮后，计时30秒开始。计时期间，每次点击"拒绝"按钮会增加逃跑次数。计时结束后或点击"同意"按钮，记录本次逃跑次数并更新排行榜。</p>
-        </div>
-        
-        <div class="leaderboard-container">
-            <h2 class="leaderboard-title"><i class="fas fa-trophy"></i> 逃跑次数排行榜</h2>
-            <table class="leaderboard-table">
-                <thead>
-                    <tr>
-                        <th>排名</th>
-                        <th>逃跑次数</th>
-                        <th>日期</th>
-                        <th>状态</th>
-                    </tr>
-                </thead>
-                <tbody id="leaderboard-body">
-                    <!-- 排行榜数据将通过JavaScript动态生成 -->
-                </tbody>
-            </table>
-        </div>
-    </div>
-    
-    <div class="footer">
-        <p>请假得劲得劲系统 © 2025 | 设计：Ciallo～(∠・ω＜ )⌒★</p>
-    </div>
-    
-    <div class="escape-message" id="escape-message">按钮逃跑了！</div>
-    
-    <div class="modal" id="success-modal">
-        <div class="modal-content">
-            <h2>请假批准！</h2>
-            <p><i class="fas fa-check-circle" style="color:#06d6a0; font-size: 4rem; margin: 20px 0;"></i></p>
-            <p>本局共拒绝 <span id="final-escapes" style="color:#ef476f; font-weight:bold;">0</span> 次</p>
-            <p>好好休息，养足精神再回来工作！</p>
-            <button class="modal-btn" id="close-modal">继续挑战</button>
-        </div>
-    </div>
-    
-    <div class="modal" id="timeup-modal">
-        <div class="modal-content">
-            <h2>时间到！</h2>
-            <p><i class="fas fa-clock" style="color:#4a90e2; font-size: 4rem; margin: 20px 0;"></i></p>
-            <p>30秒内你拒绝了 <span id="timeup-escapes" style="color:#ef476f; font-weight:bold;">0</span> 次</p>
-            <p>手速太慢，对方成功请假得劲去了</p>
-            <p>成绩已记录到排行榜！</p>
-            <button class="modal-btn" id="timeup-close">继续挑战</button>
-        </div>
-    </div>
-
-    <script>
-        // 获取DOM元素
-        const agreeBtn = document.getElementById('agree-btn');
-        const rejectBtn = document.getElementById('reject-btn');
-        const happyFace = document.getElementById('happy-face');
-        const sadFace = document.getElementById('sad-face');
-        const neutralFace = document.getElementById('neutral-face');
-        const emojiLabel = document.getElementById('emoji-label');
-        const successModal = document.getElementById('success-modal');
-        const timeupModal = document.getElementById('timeup-modal');
-        const closeModalBtn = document.getElementById('close-modal');
-        const timeupCloseBtn = document.getElementById('timeup-close');
-        const moveCounter = document.getElementById('move-counter');
-        const escapeMessage = document.getElementById('escape-message');
-        const timerDisplay = document.getElementById('timer');
-        const timerProgress = document.getElementById('timer-progress');
-        const currentEscapesDisplay = document.getElementById('current-escapes');
-        const bestScoreDisplay = document.getElementById('best-score');
-        const leaderboardBody = document.getElementById('leaderboard-body');
-        const finalEscapesDisplay = document.getElementById('final-escapes');
-        const timeupEscapesDisplay = document.getElementById('timeup-escapes');
-        
-        // 初始化变量
-        let moveCount = 0;
-        let escapeSpeed = 1; // 初始逃跑速度系数
-        let isTimerRunning = false;
-        let timeLeft = 30; // 30秒计时
-        let timerInterval;
-        let currentGameEscapes = 0;
-        let bestScore = localStorage.getItem('bestScore') || 0;
-        let leaderboard = JSON.parse(localStorage.getItem('leaderboard')) || [];
-        
-        // 初始化显示
-        bestScoreDisplay.textContent = bestScore;
-        updateLeaderboard();
-        
-        // 表情状态控制函数
-        function showHappyFace() {
-            happyFace.style.opacity = '1';
-            sadFace.style.opacity = '0';
-            neutralFace.style.opacity = '0';
-            emojiLabel.textContent = '开心笑脸';
-            emojiLabel.style.color = '#06d6a0';
-        }
-        
-        function showSadFace() {
-            happyFace.style.opacity = '0';
-            sadFace.style.opacity = '1';
-            neutralFace.style.opacity = '0';
-            emojiLabel.textContent = '伤心哭脸';
-            emojiLabel.style.color = '#e63946';
-        }
-        
-        function showNeutralFace() {
-            happyFace.style.opacity = '0';
-            sadFace.style.opacity = '0';
-            neutralFace.style.opacity = '1';
-            emojiLabel.textContent = '等待挑战开始';
-            emojiLabel.style.color = '#4a4a4a';
-        }
-        
-        // 显示逃跑消息
-        function showEscapeMessage() {
-            escapeMessage.style.opacity = '1';
-            setTimeout(() => {
-                escapeMessage.style.opacity = '0';
-            }, 1000);
-        }
-        
-        // 开始计时器
-        function startTimer() {
-            if (isTimerRunning) return;
-            
-            isTimerRunning = true;
-            timeLeft = 30;
-            currentGameEscapes = 0;
-            currentEscapesDisplay.textContent = currentGameEscapes;
-            timerDisplay.textContent = `${timeLeft}秒`;
-            timerProgress.style.width = '100%';
-            emojiLabel.textContent = '计时开始！快点击拒绝按钮！';
-            emojiLabel.style.color = '#e63946';
-            
-            timerInterval = setInterval(() => {
-                timeLeft--;
-                timerDisplay.textContent = `${timeLeft}秒`;
-                timerProgress.style.width = `${(timeLeft / 30) * 100}%`;
-                
-                if (timeLeft <= 0) {
-                    endTimer();
-                    showTimeupModal();
-                }
-            }, 1000);
-        }
-        
-        // 结束计时器
-        function endTimer() {
-            clearInterval(timerInterval);
-            isTimerRunning = false;
-            
-            // 记录本次成绩
-            if (currentGameEscapes > 0) {
-                addToLeaderboard(currentGameEscapes);
-            }
-            
-            // 重置按钮位置和样式
-            resetRejectButton();
-        }
-        
-        // 重置拒绝按钮
-        function resetRejectButton() {
-            rejectBtn.style.position = 'absolute';
-            rejectBtn.style.left = '';
-            rejectBtn.style.top = '';
-            rejectBtn.style.transform = '';
-            rejectBtn.style.background = 'linear-gradient(135deg, #ef476f 0%, #e63946 100%)';
-            rejectBtn.style.animation = '';
-        }
-        
-        // 添加成绩到排行榜
-        function addToLeaderboard(escapes) {
-            const now = new Date();
-            const dateStr = `${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
-            
-            leaderboard.push({
-                escapes: escapes,
-                date: dateStr,
-                timestamp: now.getTime()
-            });
-            
-            // 按逃跑次数降序排序
-            leaderboard.sort((a, b) => b.escapes - a.escapes);
-            
-            // 只保留前10名
-            if (leaderboard.length > 10) {
-                leaderboard = leaderboard.slice(0, 10);
-            }
-            
-            // 更新最佳成绩
-            if (escapes > bestScore) {
-                bestScore = escapes;
-                bestScoreDisplay.textContent = bestScore;
-                localStorage.setItem('bestScore', bestScore);
-            }
-            
-            // 保存到本地存储
-            localStorage.setItem('leaderboard', JSON.stringify(leaderboard));
-            
-            // 更新排行榜显示
-            updateLeaderboard();
-        }
-        
-        // 更新排行榜显示
-        function updateLeaderboard() {
-            leaderboardBody.innerHTML = '';
-            
-            if (leaderboard.length === 0) {
-                leaderboardBody.innerHTML = `
-                    <tr>
-                        <td colspan="4" style="text-align: center; padding: 30px;">
-                            暂无记录，开始你的第一次挑战吧！
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-            
-            leaderboard.forEach((entry, index) => {
-                const row = document.createElement('tr');
-                if (index === 0) row.classList.add('rank-1');
-                else if (index === 1) row.classList.add('rank-2');
-                else if (index === 2) row.classList.add('rank-3');
-                
-                row.innerHTML = `
-                    <td><span class="rank-badge">${index + 1}</span></td>
-                    <td><strong>${entry.escapes}</strong> 次</td>
-                    <td>${entry.date}</td>
-                    <td>${index === 0 ? '<span style="color:#ffd700;">🏆 冠军</span>' : '已完成'}</td>
-                `;
-                
-                leaderboardBody.appendChild(row);
-            });
-        }
-        
-        // 显示时间到模态框
-        function showTimeupModal() {
-            timeupEscapesDisplay.textContent = currentGameEscapes;
-            timeupModal.style.display = 'flex';
-        }
-        
-        // 鼠标悬停事件
-        agreeBtn.addEventListener('mouseenter', showHappyFace);
-        rejectBtn.addEventListener('mouseenter', showSadFace);
-        
-        // 鼠标离开事件
-        agreeBtn.addEventListener('mouseleave', showNeutralFace);
-        rejectBtn.addEventListener('mouseleave', showNeutralFace);
-        
-        // 拒绝按钮点击事件 - 随机移动位置（扩大范围）
-        rejectBtn.addEventListener('click', function() {
-            // 如果是第一次点击拒绝，开始计时
-            if (!isTimerRunning) {
-                startTimer();
-            }
-            
-            // 更新总移动次数
-            moveCount++;
-            moveCounter.textContent = `逃跑次数: ${moveCount}`;
-            
-            // 更新当前游戏逃跑次数
-            currentGameEscapes++;
-            currentEscapesDisplay.textContent = currentGameEscapes;
-            
-            // 增加逃跑速度系数
-            escapeSpeed = 1 + (currentGameEscapes * 0.05);
-            
-            // 显示逃跑消息
-            showEscapeMessage();
-            
-            // 获取视口尺寸
-            const viewportWidth = window.innerWidth;
-            const viewportHeight = window.innerHeight;
-            
-            // 获取按钮尺寸
-            const buttonWidth = rejectBtn.offsetWidth;
-            const buttonHeight = rejectBtn.offsetHeight;
-            
-            // 计算可移动的最大范围（整个视口减去按钮尺寸）
-            const maxX = viewportWidth - buttonWidth - 20;
-            const maxY = viewportHeight - buttonHeight - 20;
-            
-            // 确保最小值为0
-            const safeMaxX = Math.max(0, maxX);
-            const safeMaxY = Math.max(0, maxY);
-            
-            // 生成随机位置（使用escapeSpeed系数增加移动距离）
-            const randomX = Math.floor(Math.random() * safeMaxX * escapeSpeed) % safeMaxX;
-            const randomY = Math.floor(Math.random() * safeMaxY * escapeSpeed) % safeMaxY;
-            
-            // 确保按钮不会移出视口
-            const finalX = Math.max(10, Math.min(randomX, safeMaxX));
-            const finalY = Math.max(10, Math.min(randomY, safeMaxY));
-            
-            // 应用新位置（使用固定定位，相对于视口）
-            rejectBtn.style.position = 'fixed';
-            rejectBtn.style.left = `${finalX}px`;
-            rejectBtn.style.top = `${finalY}px`;
-            
-            // 随机旋转按钮增加趣味性
-            const randomRotation = (Math.random() * 60) - 30; // -30到30度之间
-            rejectBtn.style.transform = `rotate(${randomRotation}deg) translateY(-5px)`;
-            
-            // 显示拒绝消息
-            emojiLabel.textContent = `拒绝请假，按钮逃跑了${currentGameEscapes}次！`;
-            emojiLabel.style.color = '#e63946';
-            showSadFace();
-            
-            // 添加拒绝动画效果
-            rejectBtn.style.transition = 'all 0.5s ease, transform 0.3s ease';
-            
-            // 随机改变按钮大小（使其更难点击）
-            if (currentGameEscapes > 5) {
-                const randomScale = 0.7 + (Math.random() * 0.6); // 0.7到1.3之间
-                rejectBtn.style.transform = `rotate(${randomRotation}deg) scale(${randomScale})`;
-            }
-            
-            // 随机改变按钮颜色
-            if (currentGameEscapes > 10) {
-                const hue = Math.floor(Math.random() * 360);
-                rejectBtn.style.background = `linear-gradient(135deg, hsl(${hue}, 70%, 60%) 0%, hsl(${hue + 20}, 70%, 50%) 100%)`;
-            }
-            
-            // 如果移动次数过多，让按钮偶尔移动到屏幕外一点（部分可见）
-            if (currentGameEscapes > 15) {
-                const chance = Math.random();
-                if (chance > 0.7) { // 30%的几率部分移出屏幕
-                    const partialOutX = (Math.random() > 0.5) ? 
-                        -buttonWidth * 0.7 : // 70%在屏幕外
-                        viewportWidth - buttonWidth * 0.3; // 30%在屏幕外
-                    
-                    const partialOutY = (Math.random() > 0.5) ? 
-                        -buttonHeight * 0.7 : 
-                        viewportHeight - buttonHeight * 0.3;
-                    
-                    rejectBtn.style.left = `${partialOutX}px`;
-                    rejectBtn.style.top = `${partialOutY}px`;
-                }
-            }
-            
-            // 移动次数越多，按钮越难点击
-            if (currentGameEscapes > 20) {
-                // 添加跳动动画
-                rejectBtn.style.animation = 'jump 0.5s ease';
-                setTimeout(() => {
-                    rejectBtn.style.animation = '';
-                }, 500);
-            }
-        });
-        
-        // 同意按钮点击事件 - 结束当前游戏并记录成绩
-        agreeBtn.addEventListener('click', function() {
-            if (isTimerRunning) {
-                endTimer();
-            }
-            
-            // 如果当前游戏有逃跑次数，记录成绩
-            if (currentGameEscapes > 0) {
-                addToLeaderboard(currentGameEscapes);
-            }
-            
-            successModal.style.display = 'flex';
-            finalEscapesDisplay.textContent = currentGameEscapes;
-            showHappyFace();
-            emojiLabel.textContent = '请假成功！可以回家得劲了！';
-            emojiLabel.style.color = '#06d6a0';
-            
-            // 添加点击动画效果
-            agreeBtn.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                agreeBtn.style.transform = 'scale(1)';
-            }, 200);
-        });
-        
-        // 关闭模态框
-        closeModalBtn.addEventListener('click', function() {
-            successModal.style.display = 'none';
-            showNeutralFace();
-            emojiLabel.textContent = '等待挑战开始';
-            emojiLabel.style.color = '#4a4a4a';
-            resetRejectButton();
-        });
-        
-        // 关闭时间到模态框
-        timeupCloseBtn.addEventListener('click', function() {
-            timeupModal.style.display = 'none';
-            showNeutralFace();
-            emojiLabel.textContent = '等待挑战开始';
-            emojiLabel.style.color = '#4a4a4a';
-            resetRejectButton();
-        });
-        
-        // 点击模态框外部也可以关闭
-        successModal.addEventListener('click', function(e) {
-            if (e.target === successModal) {
-                successModal.style.display = 'none';
-                showNeutralFace();
-                emojiLabel.textContent = '等待挑战开始';
-                emojiLabel.style.color = '#4a4a4a';
-                resetRejectButton();
-            }
-        });
-        
-        timeupModal.addEventListener('click', function(e) {
-            if (e.target === timeupModal) {
-                timeupModal.style.display = 'none';
-                showNeutralFace();
-                emojiLabel.textContent = '等待挑战开始';
-                emojiLabel.style.color = '#4a4a4a';
-                resetRejectButton();
-            }
-        });
-        
-        // 初始化显示中性表情
-        showNeutralFace();
-        
-        // 添加CSS动画
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes jump {
-                0% { transform: translateY(0); }
-                50% { transform: translateY(-20px); }
-                100% { transform: translateY(0); }
-            }
-        `;
-        document.head.appendChild(style);
-        
-        // 初始化排行榜
-        updateLeaderboard();
-    </script>
+<div class="top"><nav class="wrap topbar" aria-label="游戏导航">
+  <a class="back" href="index.html#all-games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span class="back-label">返回作品集</span></a>
+  <span class="identity" id="mode-brand">FEVER / MINI GAME</span>
+  <button type="button" class="mode-entry" id="mode-entry" hidden>无尽模式</button>
+</nav></div>
+<main class="wrap" id="game">
+  <header class="intro"><p class="kicker">FEVER ARCADE / 03</p><h1>请个假</h1><p class="subtitle">今天你值班，这张假条归你审批。</p></header>
+  <div class="layout">
+    <section class="hud" id="hud" aria-labelledby="hud-title" data-urgent="false">
+      <div class="panel-head"><h2 id="hud-title">本局计时</h2><span class="panel-meta">30 秒挑战</span></div>
+      <div class="timer-row"><strong class="timer" role="timer" id="timer">00:30</strong><span>剩余</span></div>
+      <div class="timer-bar" aria-hidden="true"><div class="timer-progress" id="timer-progress"></div></div>
+      <div class="stats">
+        <div class="metric"><span id="metric-label">拒绝次数 / 目标</span><strong id="current-escapes">0 / 12</strong><span class="goal-strip" id="goal-strip" aria-hidden="true"><span class="goal-fill" id="goal-fill"></span></span></div>
+        <div class="metric"><span id="best-label">申请进度</span><strong id="best-score">01 / 04</strong></div>
+      </div>
+    </section>
+    <section class="stage" id="stage" data-actor="mochi" aria-labelledby="paper-title">
+      <header class="paperhead">
+        <div><p class="paper-id" id="paper-id">FORM / 001</p><h2 class="paper-title" id="paper-title">请假申请单</h2></div>
+        <span class="status" id="status" data-state="ready">待审批</span>
+      </header>
+      <div class="patient" id="patient">
+        <svg class="art" viewBox="0 0 264 208" aria-hidden="true" fill="none">
+          <defs>
+            <linearGradient id="mochi-fill" x2=".12" y2="1" gradientUnits="objectBoundingBox">
+              <stop id="mochi-light" stop-color="#fff8e8"/>
+              <stop id="mochi-shadow" offset="1" stop-color="#efdcca"/>
+            </linearGradient>
+            <linearGradient id="wood" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#dba97d"/><stop offset="1" stop-color="#c8946b"/>
+            </linearGradient>
+          </defs>
+          <path d="M48 160C22 118 44 57 88 39c55-24 116 1 133 45 12 30 6 63-9 76" fill="#e9efdc" opacity=".73"/>
+          <path d="M38 105h10m-5-5v10m176-22h10m-5-5v10" stroke="#93ab83" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="47" cy="121" r="2.3" fill="#b2c29f"/>
+          <circle cx="216" cy="105" r="2" fill="#b2c29f"/>
+          <g id="portrait-mochi">
+          <path id="face-skin" d="M57 168C48 143 49 115 56 92C65 59 91 39 121 37C145 31 183 42 202 69C222 95 220 137 205 168Z" stroke="#634f43" stroke-width="2.5" stroke-linejoin="round"/>
+          <g id="mochi-features">
+            <path class="actor-extra" id="extra-mochi" d="M104 43q-2-10-10-13 11 0 16 8-1-13 7-18 1 10 5 16" stroke="#634f43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M69 92q4-18 21-29" stroke="#fffdf3" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+            <g stroke="#795e50" stroke-width="2.3" stroke-linecap="round">
+              <path id="brow-left" d="M92 77 Q102 72 112 77"/><path id="brow-right" d="M152 77 Q162 72 172 77"/>
+            </g>
+            <g stroke="#50382f" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round">
+              <path id="eye-left" d="M102 92 Q101 97 102 103"/>
+              <path id="eye-right" d="M162 92 Q163 97 162 103"/>
+            </g>
+            <g id="face-cheeks" fill="#e3a193" opacity=".60"><ellipse cx="85" cy="115" rx="12" ry="6"/><ellipse cx="179" cy="115" rx="12" ry="6"/></g>
+            <path id="face-mouth" d="M120 123 Q132 121 144 123 Q132 125 120 123 Z" fill="#9d605c" stroke="#593b36" stroke-width="2.7" stroke-linejoin="round"/>
+            <g id="face-tears" fill="#a3cbd9" stroke="#759da8" stroke-width="1.3">
+              <path id="tear-left" d="M92 110q-8 11-6 15c2 5 10 5 12 0q2-4-6-15Z"/>
+              <path id="tear-right" d="M172 110q8 11 6 15c-2 5-10 5-12 0q-2-4 6-15Z"/>
+            </g>
+          </g>
+          </g>
+          <g id="portrait-cat" hidden stroke-linecap="round" stroke-linejoin="round">
+            <path d="M207 159c22 2 31-13 25-27-6-15-21-16-22-8 0 4 7 5 8 11 3 12-13 12-20 9" fill="#b7add5" stroke="#5b5177" stroke-width="2.5"/>
+            <path d="M60 166C49 151 52 130 61 114L52 41q-2-13 9-8l37 22q33-13 66 0l37-23q12-6 11 8l-7 71q16 23 1 55Z" fill="#dcd4eb" stroke="#5b5177" stroke-width="2.6"/>
+            <path d="m63 46 25 15-22 20Zm137 0-25 15 22 20Z" fill="#eab5c7" stroke="#7d678a" stroke-width="1.8"/>
+            <path d="M67 95q19 17 35 10 7-13 11-41-25 3-46 31Z" fill="#b2a2cc" opacity=".64"/>
+            <path d="M106 119c7-5 20-3 26 2 7-5 19-7 26-2 9 9 0 21-11 21h-30c-12 0-20-12-11-21Z" fill="#fff5f4"/>
+            <g id="cat-eye-pair" fill="none" stroke="#3d3457" stroke-width="5.1">
+              <path id="cat-eye-l" d="M101 93v10"/><path id="cat-eye-r" d="M164 93v10"/>
+            </g>
+            <path d="M126 118q7-4 13 0l-7 6Z" fill="#996282" stroke="#724b6b" stroke-width="1.3"/>
+            <path id="cat-mouth" d="M119 128q5 9 13 0 8 9 13 0" fill="none" stroke="#634757" stroke-width="2.4"/>
+            <path d="m83 120-27-6m29 13-29 5m124-12 27-6m-29 13 29 5" fill="none" stroke="#716288" stroke-width="1.8"/>
+          </g>
+          <g id="portrait-bird" hidden stroke-linecap="round" stroke-linejoin="round">
+            <path d="m179 141 33-20q11-4 7 7l-9 19 14-4q8 0 4 7-9 13-34 17" fill="#e4a05b" stroke="#875632" stroke-width="2.3"/>
+            <path id="chick-body" d="M70 164C52 146 56 111 69 88 82 64 101 50 127 46 164 42 186 57 201 83 221 117 213 149 201 164Z" fill="#f6c86c" stroke="#845831" stroke-width="2.5"/>
+            <path d="M106 47q-12-15-3-20 10-2 17 15-2-19 8-19 10 2 7 18 12-14 18-5 2 7-12 15Z" fill="#d87957" stroke="#985638" stroke-width="2.2"/>
+            <path d="M79 85q7-12 19-18" fill="none" stroke="#fff0be" stroke-width="4.1"/>
+            <path d="M111 137q20 11 43 0 9 12 12 27H98q2-17 13-27Z" fill="#ffe1a5" opacity=".75"/>
+            <g stroke="#52382b" stroke-width="4.6" fill="none"><path id="chick-eye-l" d="M103 94v8"/><path id="chick-eye-r" d="M161 94v8"/></g>
+            <g fill="#db8469" opacity=".55"><ellipse cx="90" cy="111" rx="9" ry="4"/><ellipse cx="174" cy="111" rx="9" ry="4"/></g>
+            <!-- One beak: a single silhouette and its hinge line. -->
+            <g id="chick-beak">
+              <path id="chick-beak-shell" d="M117 116Q132 105 147 116Q132 126 117 116Z" fill="#ec9950" stroke="#94532d" stroke-width="2"/>
+              <path id="chick-beak-hinge" d="M117 116Q132 120 147 116" stroke="#995735" stroke-width="1.6" fill="none"/>
+            </g>
+            <path id="chick-wings" d="M75 114q-16 5-22 25 16 7 32-3m103-22q16 5 22 25-16 7-32-3" fill="#e9a459" stroke="#945c34" stroke-width="2.5"/>
+          </g>
+          <g id="portrait-chief" hidden stroke-linecap="round" stroke-linejoin="round">
+            <defs><linearGradient id="octo-ink" x2=".22" y2="1"><stop stop-color="#f1dbfd"/><stop offset=".77" stop-color="#d2abe9"/><stop offset="1" stop-color="#c499e2"/></linearGradient></defs>
+            <path d="M92 145c-14 12-36 15-48 0-8-11-1-24 9-24 8 0 10 8 2 12 6 8 22 0 30-8m81 18c18 12 42 13 53-3 7-12 0-22-9-21-9 1-9 9-1 13-8 9-21-1-31-9" fill="#be94df" stroke="#694e83" stroke-width="2.25"/>
+            <path id="octo-mantle" d="M63 148c5-12 10-18 19-26-7-13-11-27-10-41 1-28 27-51 60-51 39-1 62 22 63 51 1 16-6 32-14 43 10 8 15 15 19 24-9 6-17 12-25 8-10-5-17-4-23 1-9 7-17 6-23 1-7-6-16-5-24 0-8 5-19 1-27-4-7-4-9-4-15-6Z" fill="url(#octo-ink)" stroke="#694e83" stroke-width="2.5"/>
+            <path d="M87 64q8-13 22-18m-26 28 1-3" fill="none" stroke="#fff0ff" stroke-width="4" opacity=".82"/>
+            <path d="M153 47q12-12 23-4m-20 8 4-10" fill="none" stroke="#915d9a" stroke-width="2.2"/>
+            <g id="octo-cheeks" fill="#cb79ab" opacity=".57"><ellipse cx="98" cy="109" rx="9" ry="4"/><ellipse cx="168" cy="109" rx="9" ry="4"/></g>
+            <g fill="none" stroke="#583765" stroke-width="4.6">
+              <path id="octo-eye-l" d="M108 91q-1 5 0 9"/><path id="octo-eye-r" d="M158 91q1 5 0 9"/>
+            </g>
+            <g id="octo-beak">
+              <ellipse id="octo-mouth-opening" cx="133" cy="128" rx="4.7" ry="3.5" fill="#715077"/>
+              <path id="octo-beak-tip" d="M130 128q3-2 6 0l-3 2Z" fill="#b78bad"/>
+            </g>
+          </g>
+          <path d="M34 165h196a7 7 0 0 1 7 7v7a7 7 0 0 1-7 7H34a7 7 0 0 1-7-7v-7a7 7 0 0 1 7-7Z" fill="url(#wood)" stroke="#865e45" stroke-width="2.2"/>
+          <path d="M33 172h198m-99 8h78m-162 0h25" stroke="#9b6a4b" stroke-width="1.4" stroke-linecap="round" opacity=".62"/>
+          <path d="M43 187v9m178-9v9" stroke="#865e45" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          <g id="mochi-paws" fill="#f9e8d1" stroke="#745a48" stroke-width="2.2" stroke-linecap="round">
+            <path id="paw-left" d="M70 163c3-13 25-15 32-4 5 9-3 14-15 14-11 0-19-4-17-10Z"/>
+            <path id="paw-right" d="M195 163c-3-13-25-15-32-4-5 9 3 14 15 14 11 0 19-4 17-10Z"/>
+            <path d="M82 166v4m9-4v4m82-4v4m9-4v4" stroke-width="1.3" opacity=".63"/>
+          </g>
+          <g id="cat-front" hidden fill="#dcd4eb" stroke="#5b5177" stroke-width="2.3" stroke-linecap="round">
+            <path d="M65 163q0-13 14-15l10 2q12 6 8 17-1 6-8 6H74q-10-2-9-10Zm133 0q0-13-14-15l-10 2q-12 6-8 17 1 6 8 6h15q10-2 9-10Z"/>
+            <path d="M74 165v6m8-6v7m7-8v7m84-7v7m7-6v7m8-7v6" stroke-width="1.2"/>
+          </g>
+          <g id="bird-front" hidden fill="none" stroke="#a96534" stroke-width="2.4" stroke-linecap="round">
+            <path d="M110 160v7l-7 5m7-5v6m0-6 7 4m36-11v7l-7 5m7-5v6m0-6 7 4"/>
+          </g>
+          <g id="chief-front" hidden fill="#cca4e5" stroke="#694e83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M106 152c1 8-4 19-15 25-10 5-18-1-16-6 2-5 15-2 17-16m66-3c-1 8 4 19 15 25 10 5 18-1 16-6-2-5-15-2-17-16"/>
+            <path id="octo-arm-l" d="M85 142c-10 10-21 9-33 9-15 0-19 13-15 21 4 8 17 11 22 4 5-6-11-4-12-10 0-5 8-4 14-2 17 7 30 4 39-8"/>
+            <path id="octo-arm-r" d="M181 142c10 10 21 9 33 9 15 0 19 13 15 21-4 8-17 11-22 4-5-6 11-4 12-10 0-5-8-4-14-2-17 7-30 4-39-8"/>
+            <path d="M120 154c-2 8-1 16 4 19 3 2 11 1 11-3 0-4-7-4-6-9m13-7c2 8 1 16-4 19-3 2-11 1-11-3 0-4 7-4 6-9" fill="#dbb8ec"/>
+            <g fill="#f4d9f4" stroke="#a77db9" stroke-width="1.05"><ellipse cx="54" cy="158" rx="3.4" ry="2.3"/><ellipse cx="65" cy="161" rx="3.7" ry="2.4"/><ellipse cx="76" cy="163" rx="3.4" ry="2.2"/><ellipse cx="212" cy="158" rx="3.4" ry="2.3"/><ellipse cx="201" cy="161" rx="3.7" ry="2.4"/><ellipse cx="190" cy="163" rx="3.4" ry="2.2"/></g>
+          </g>
+        </svg>
+        <p class="reaction" id="reaction">申请人正在等你的决定。</p>
+      </div>
+      <div class="actions">
+        <button class="stamp agree" id="agree-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>同意请假</button>
+        <div class="reject-slot" id="reject-slot"><button class="stamp reject" id="reject-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>拒绝请假</button></div>
+      </div>
+      <div class="talk" aria-live="polite">
+        <div class="talk-head"><strong class="talk-name" id="talk-name">团子</strong><span class="talk-index" id="talk-index">01 / 04</span></div>
+        <p id="talk-line">我今天不得劲，想请假得劲得劲。</p>
+      </div>
+      <p class="hit-note" id="hit-note" aria-hidden="true">拒绝按钮溜走了！</p>
+    </section>
+    <aside class="rule-note" id="rule-note" aria-labelledby="rule-title">
+      <div class="rule-head"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 3 2.5 7 7.5.6-5.8 4.8 1.9 7.1-6.1-4-6.1 4 1.9-7.1L4 10.6l7.5-.6L14 3Z"/><path d="M24 4v5m-2.5-2.5h5M4 23v4m-2-2h4"/></svg><h2 id="rule-title">请假规则</h2></div>
+      <ol class="rule-list">
+        <li><span>第一次点<strong>「拒绝」</strong>，倒计时开始。</span></li>
+        <li><span>按钮会溜走，<strong>再点到一次</strong>就记一次。</span></li>
+        <li><span><strong>30 秒内达到目标</strong>，驳回假条，请下一位进来。</span></li>
+        <li><span>点<strong>「同意」</strong>可提前批准；没达标可以重试。</span></li>
+        <li><span>通过四关，就能解锁<strong>无尽模式</strong>。</span></li>
+      </ol>
+    </aside>
+    <section class="records" id="endless-records" aria-labelledby="record-title" hidden>
+      <div class="panel-head"><h2 id="record-title">无尽排行榜</h2><span class="panel-meta" id="record-meta">本机</span></div>
+      <p class="record-tip">30 秒不限次数，纪录按角色分别保存。</p>
+      <table><thead><tr><th scope="col">排名</th><th scope="col">次数</th><th scope="col">日期</th></tr></thead><tbody id="leaderboard-body"></tbody></table>
+    </section>
+  </div>
+  <footer class="foot"><span>请假得劲得劲系统 © 2025</span><span>原作：fever</span></footer>
+</main>
+<dialog class="result" id="result" aria-labelledby="result-title">
+  <p class="result-badge" id="result-badge">已批准</p>
+  <h2 id="result-title">请假批准！</h2>
+  <p class="result-note" id="result-note"></p>
+  <p class="result-number" id="result-score">0</p>
+  <p class="result-label">本局逃跑次数</p>
+  <button type="button" class="stamp replay modal-next" id="next-actor" hidden>请下一位进来</button>
+  <button type="button" class="stamp replay" id="replay" autofocus>再挑战一次</button>
+</dialog>
+<dialog class="result picker" id="endless-picker" aria-labelledby="picker-title">
+  <h2 id="picker-title">无尽模式 · 选角色</h2>
+  <p class="picker-copy">还是 30 秒，没有通关次数。看看你能追到多少次。</p>
+  <div class="picker-grid" id="picker-grid"></div>
+  <div class="pick-actions">
+    <button class="picker-story" id="picker-story" type="button" hidden>回到剧情</button>
+    <button class="picker-close" id="picker-close" type="button">取消</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const agree=$('agree-btn'), reject=$('reject-btn'), slot=$('reject-slot'), result=$('result');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const duration=30;
+  const applicants=[
+    {id:'mochi',name:'团子',stars:'热身',goal:12,pace:440,width:172,range:.37,
+      palette:[[255,248,232],[239,220,202],[255,247,219],[249,218,176],[246,249,248],[211,226,231]],
+      request:'我今天不得劲，想请假得劲得劲。顺便问一句，午休算半天假吗？',
+      aside:'要不……批准我在桌上趴五分钟？',
+      denied:'好吧，午休再补觉。下一个好像是小墨，它叼着张纸。'},
+    {id:'cat',name:'小墨',stars:'普通',goal:21,pace:385,width:157,range:.57,
+      palette:[[230,224,247],[184,183,220],[245,230,245],[214,190,224],[224,236,249],[169,185,219]],
+      request:'喵。值班表上印了我的爪印，能不能请个假，等墨干再来？',
+      aside:'我没划掉名字。它自己糊掉的。',
+      denied:'喵……那我去重抄值班表。栗栗，你别躲在门后。'},
+    {id:'bird',name:'栗栗',stars:'进阶',goal:28,pace:340,width:143,range:.84,
+      palette:[[255,227,203],[222,160,125],[255,226,170],[234,168,107],[239,227,222],[201,170,169]],
+      request:'我想请假找午饭。食堂今天明明写着有咖喱，锅里却只有一把勺。',
+      aside:'别光看假条呀，咖喱真的不见了！',
+      denied:'行，我留班。对了，主任刚抱着一口锅从走廊过去。'},
+    {id:'chief',name:'章鱼主任',stars:'压轴',goal:34,pace:305,width:133,range:1,
+      palette:[[236,224,250],[190,166,223],[248,225,251],[215,178,234],[230,233,251],[172,181,232]],
+      request:'咳，我请假五分钟。那锅咖喱不是我偷吃的，我只是负责试味。',
+      aside:'一只手拿勺，另外七只手……也都不能作证。',
+      denied:'行行行，不请了。锅端回来，值班室一起吃。'}
+  ];
+  let stageIndex=0,pendingIndex=0,storyIndex=0,mode='story',openPickerAfter=false;
+  const picker=$('endless-picker');
+  let pickerReturn=null;
+  const applicant=()=>applicants[stageIndex];
+  let deadline=0, timer=null, count=0, noticeTimer=0, runFrame=0, runPose=null, runTarget=null;
+  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
+  const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
+  const unlockKey='feverLeaveEndlessUnlocked';
+  const extraKey='feverLeaveEndlessScores';
+  let unlocked=read(unlockKey,false)===true;
+  const savedEndless=read(extraKey,{});
+  const endlessBook=savedEndless&&typeof savedEndless==='object'&&!Array.isArray(savedEndless)?savedEndless:{};
+  const endlessRows=actor=>Array.isArray(endlessBook[actor.id])?endlessBook[actor.id].filter(valid):[];
+  function modeEntry(){
+    $('mode-entry').hidden=!unlocked;
+    $('mode-brand').hidden=unlocked;
+    $('mode-entry').disabled=Boolean(deadline);
+    $('mode-entry').textContent=mode==='endless'?'无尽 · 换角色':'无尽模式';
+  }
+  const valid=v=>v && Number.isFinite(Number(v.escapes)) && typeof v.date==='string';
+  function record() {
+    if(mode!=='endless'||!count)return;
+    const now=new Date(),pad=n=>String(n).padStart(2,'0');
+    const row={escapes:count,date:`${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} ${now.getHours()}:${pad(now.getMinutes())}`,timestamp:now.getTime()};
+    const actor=applicant();
+    endlessBook[actor.id]=[...endlessRows(actor),row].sort((a,b)=>b.escapes-a.escapes).slice(0,10);
+    write(extraKey,endlessBook);
+    drawRecords();
+  }
+  function drawRecords() {
+    const endless=mode==='endless';
+    $('rule-note').hidden=endless;
+    $('endless-records').hidden=!endless;
+    $('best-label').textContent=endless?'最高纪录':'申请进度';
+    if(!endless){
+      $('best-score').textContent=`0${stageIndex+1} / 0${applicants.length}`;
+      return;
+    }
+    const rows=endlessRows(applicant());
+    $('best-score').textContent=rows[0]?.escapes??0;
+    $('record-meta').textContent=applicant().name+' · 本机';
+    const table=$('leaderboard-body');
+    table.replaceChildren();
+    if(!rows.length){
+      const tr=table.insertRow(),td=tr.insertCell();
+      td.colSpan=3;td.className='empty';td.textContent='暂无记录。等第一张假条结算。';return;
+    }
+    rows.forEach((row,i)=>{
+      const tr=table.insertRow();
+      [i+1,row.escapes,row.date].forEach(v=>tr.insertCell().textContent=v);
+    });
+  }
+  const browL=$('brow-left'), browR=$('brow-right'), eyeL=$('eye-left'), eyeR=$('eye-right');
+  const skin=$('face-skin'), mouth=$('face-mouth'), cheeks=$('face-cheeks'), tears=$('face-tears');
+  const features=$('mochi-features'), paws=$('mochi-paws'), light=$('mochi-light'), shadow=$('mochi-shadow');
+  const tearL=$('tear-left'), tearR=$('tear-right'), patient=$('patient');
+  let lastPoint=null, mouseFrame=0, rendered=null;
+  const clip=(value,min,max)=>Math.max(min,Math.min(max,value));
+  const mix=(a,b,t)=>a+(b-a)*t;
+  function drawFace(value) {
+    const v=clip(value,-1,1);
+    if(rendered!==null && Math.abs(v-rendered)<.002 && Math.abs(v)!==1 && v!==0)return;
+    rendered=v;
+    const happy=Math.max(0,v),sad=Math.max(0,-v);
+    const toward=(n,h,c)=>n+(h-n)*happy+(c-n)*sad;
+    patient.dataset.expression=v.toFixed(3);
+    const id=applicant().id;
+    if(id==='cat'){drawCat(toward);return;}
+    if(id==='bird'){drawChick(toward);return;}
+    if(id==='chief'){drawOctopus(toward);return;}
+    const tint=(base,warm,cool)=>'rgb('+base.map((n,i)=>Math.round(mix(n,(v>=0?warm:cool)[i],Math.abs(v)))).join(',')+')';
+    const palette=applicant().palette;
+    light.setAttribute('stop-color',tint(palette[0],palette[2],palette[4]));
+    shadow.setAttribute('stop-color',tint(palette[1],palette[3],palette[5]));
+    const stretch=toward(0,-9,7);
+    skin.setAttribute('d',`M57 168C48 143 49 115 56 ${92+stretch*.65}C65 ${59+stretch} 91 ${39+stretch} 121 ${37+stretch}C145 ${31+stretch} 183 ${42+stretch} 202 ${69+stretch}C222 ${95+stretch*.5} 220 137 205 168Z`);
+    features.setAttribute('transform',`translate(${v*1.5} ${stretch*.68})`);
+    paws.setAttribute('transform',`translate(0 ${toward(0,-1.6,1.5)})`);
+    browL.setAttribute('d',`M92 ${toward(77,77,84)} Q102 ${toward(72,67,77)} 112 ${toward(77,76,72)}`);
+    browR.setAttribute('d',`M152 ${toward(77,76,72)} Q162 ${toward(72,67,77)} 172 ${toward(77,77,84)}`);
+    const eyeW=toward(.3,10,9),eyeY=toward(92,101,96),eyeEnd=toward(103,101,103),eyeC=toward(97,81,101);
+    eyeL.setAttribute('d',`M${102-eyeW} ${eyeY} Q102 ${eyeC} ${102+eyeW} ${eyeEnd}`);
+    eyeR.setAttribute('d',`M${162-eyeW} ${eyeEnd} Q162 ${eyeC} ${162+eyeW} ${eyeY}`);
+    const half=toward(9,19,12), corner=toward(123,119,130);
+    mouth.setAttribute('d',`M${132-half} ${corner} Q132 ${toward(121,124,110)} ${132+half} ${corner} Q132 ${toward(126,150,119)} ${132-half} ${corner} Z`);
+    cheeks.style.opacity=String(toward(.60,.94,.41));
+    tears.style.opacity=String(sad**1.35);
+    tearL.setAttribute('transform',`translate(0 ${sad*11})`);
+    tearR.setAttribute('transform',`translate(0 ${sad*16})`);
+  }
+  function drawCat(toward){
+    const w=toward(.2,10,8);
+    const outer=toward(94,101,96),inner=toward(103,101,101),mid=toward(97,83,107);
+    $('cat-eye-l').setAttribute('d',`M${101-w} ${outer} Q101 ${mid} ${101+w} ${inner}`);
+    $('cat-eye-r').setAttribute('d',`M${164-w} ${inner} Q164 ${mid} ${164+w} ${outer}`);
+    $('cat-mouth').setAttribute('d',`M119 ${toward(129,126,134)}Q125 ${toward(137,143,126)} 132 127Q140 ${toward(137,143,126)} 145 ${toward(129,126,134)}`);
+  }
+  function drawChick(toward){
+    const w=toward(.2,9,7);
+    $('chick-eye-l').setAttribute('d',`M${103-w} ${toward(94,101,96)} Q103 ${toward(98,84,104)} ${103+w} ${toward(102,101,99)}`);
+    $('chick-eye-r').setAttribute('d',`M${161-w} ${toward(94,101,99)} Q161 ${toward(98,84,104)} ${161+w} ${toward(102,101,96)}`);
+    const edge=toward(116,115,119);
+    $('chick-beak-shell').setAttribute('d',`M117 ${edge}Q132 ${toward(105,103,110)} 147 ${edge}Q132 ${toward(126,137,124)} 117 ${edge}Z`);
+    $('chick-beak-hinge').setAttribute('d',`M117 ${edge}Q132 ${toward(120,123,117)} 147 ${edge}`);
+    $('chick-wings').setAttribute('transform',`translate(0 ${toward(0,-3,4)})`);
+  }
+  function drawOctopus(toward){
+    const w=toward(.3,9,8),a=toward(91,101,97),b=toward(100,101,100),mid=toward(95,84,103);
+    $('octo-eye-l').setAttribute('d',`M${108-w} ${a}Q108 ${mid} ${108+w} ${b}`);
+    $('octo-eye-r').setAttribute('d',`M${158-w} ${b}Q158 ${mid} ${158+w} ${a}`);
+    $('octo-cheeks').style.opacity=toward(.57,.87,.34);
+    $('octo-mouth-opening').setAttribute('rx',toward(4.7,4.0,5.5));
+    $('octo-mouth-opening').setAttribute('ry',toward(3.5,2.9,4.4));
+    $('octo-arm-l').setAttribute('transform',`rotate(${toward(0,2.4,-1.7)} 95 150)`);
+    $('octo-arm-r').setAttribute('transform',`rotate(${toward(0,-2.4,1.7)} 171 150)`);
+  }
+  function distanceTo(r,p) {
+    // Measure from the centre rather than the full hit box, so the expression
+    // has room to change on a sweep across two wide, closely spaced buttons.
+    const x=clip((r.left+r.right)/2,0,innerWidth);
+    const y=clip((r.top+r.bottom)/2,0,innerHeight);
+    const core=Math.min(r.width,r.height)*.34;
+    return Math.max(0,Math.hypot(p.x-x,p.y-y)-core);
+  }
+  function updateExpression(){
+    mouseFrame=0;
+    if(result.open)return;
+    if(activeKeyboard()){
+      drawFace(document.activeElement===agree ? 1 : -1);
+      return;
+    }
+    if(!lastPoint){drawFace(0);return;}
+    const yes=distanceTo(agree.getBoundingClientRect(),lastPoint);
+    const no=distanceTo(reject.getBoundingClientRect(),lastPoint);
+    if(yes+no<.01){
+      drawFace(document.elementFromPoint(lastPoint.x,lastPoint.y)?.closest('button')===reject ? -1 : 1);
+    }else drawFace((no-yes)/(no+yes));
+  }
+  function activeKeyboard(){
+    const el=document.activeElement;
+    return (el===agree||el===reject) && el.matches(':focus-visible') && !lastPoint;
+  }
+  function scheduleFace(){if(!mouseFrame&&!runFrame)mouseFrame=requestAnimationFrame(updateExpression);}
+  function trackPointer(e){
+    if(e.isPrimary===false||result.open)return;
+    lastPoint={x:e.clientX,y:e.clientY};
+    scheduleFace();
+  }
+  function leavePointer(){lastPoint=null;scheduleFace();}
+  addEventListener('pointermove',trackPointer,{passive:true});
+  addEventListener('pointerdown',trackPointer,{passive:true});
+  addEventListener('pointerup',e=>{if(e.pointerType==='touch')leavePointer();},{passive:true});
+  addEventListener('pointercancel',leavePointer,{passive:true});
+  document.documentElement.addEventListener('pointerleave',leavePointer,{passive:true});
+  addEventListener('blur',leavePointer);
+  addEventListener('scroll',scheduleFace,{passive:true});
+  [agree,reject].forEach(b=>{
+    b.addEventListener('focus',()=>{if(b.matches(':focus-visible')){lastPoint=null;scheduleFace();}});
+    b.addEventListener('blur',scheduleFace);
+  });
+  function mood(face,text){
+    if(text)$('reaction').textContent=text;
+    if(face==='happy')drawFace(1);
+    else if(face==='neutral')drawFace(0);
+    else drawFace(-1);
+  }
+  drawFace(0);
+  function clock(left){
+    const secs=Math.max(0,Math.ceil(left/1000));
+    $('timer').textContent='00:'+String(secs).padStart(2,'0');
+    $('timer-progress').style.transform=`scaleX(${Math.max(0,left)/(duration*1000)})`;
+    $('hud').dataset.urgent=String(secs<=5);
+  }
+  function tick(){
+    if(!deadline)return;
+    const left=deadline-performance.now();
+    clock(left);
+    if(left<=0)finish('time');
+  }
+  function start(){
+    deadline=performance.now()+duration*1000;
+    $('status').textContent='计时中';
+    $('status').dataset.state='active';
+    modeEntry();
+    timer=setInterval(tick,125);
+    tick();
+  }
+  function resetButton(){
+    cancelAnimationFrame(runFrame);
+    runFrame=0;
+    runPose=runTarget=null;
+    reject.classList.remove('is-roaming');
+    reject.removeAttribute('style');
+    reject.removeAttribute('data-ink');
+  }
+  function talk(line){$('talk-line').textContent=line;}
+  function drawCount(){
+    const endless=mode==='endless',goal=applicant().goal;
+    $('metric-label').textContent=endless?'本局拒绝次数':'拒绝次数 / 目标';
+    $('current-escapes').textContent=endless?String(count):`${count} / ${goal}`;
+    $('goal-strip').hidden=endless;
+    $('goal-fill').style.transform=`scaleX(${Math.min(1,count/goal)})`;
+  }
+  function showApplicant(){
+    const actor=applicant();
+    const num=String(stageIndex+1).padStart(2,'0');
+    $('stage').dataset.actor=actor.id;
+    $('paper-id').textContent=mode==='endless'?`无尽 / ${actor.stars}`:`FORM / 00${stageIndex+1} · ${actor.stars}`;
+    $('talk-name').textContent=actor.name;
+    $('talk-index').textContent=`${num} / 0${applicants.length}`;
+    talk(mode==='endless'?`这次没有达标线。30 秒，数数你能抓住我几次。`:actor.request);
+    modeEntry();
+    drawRecords();
+    for(const who of applicants){
+      $('portrait-'+who.id).toggleAttribute('hidden',who.id!==actor.id);
+    }
+    for(const [id,owner] of [['mochi-paws','mochi'],['cat-front','cat'],['bird-front','bird'],['chief-front','chief']]){
+      $(id).toggleAttribute('hidden',owner!==actor.id);
+    }
+    rendered=null;
+    drawFace(0);
+    drawCount();
+  }
+  function finish(kind){
+    if(result.open||picker.open)return;
+    deadline=0;
+    clearInterval(timer);
+    clearTimeout(noticeTimer);
+    $('hit-note').classList.remove('show');
+    record();
+    resetButton();
+    const actor=applicant(),endless=mode==='endless';
+    const denied=kind==='deny',approved=kind==='approve';
+    const complete=!endless&&denied&&stageIndex===applicants.length-1;
+    if(complete&&!unlocked){unlocked=true;write(unlockKey,true);}
+    modeEntry();
+    const badge=endless?'无尽挑战':denied?'已驳回':approved?'已批准':'时间到';
+    result.dataset.kind=complete?'complete':kind;
+    $('result-badge').textContent=badge;
+    $('result-title').textContent=endless?(approved?'提前结算':'时间到！'):complete?'值班结束，开饭！':denied?'拒绝成功！':approved?'请假批准！':'时间到！';
+    $('result-note').textContent=endless?`${actor.name} · 本机最佳 ${endlessRows(actor)[0]?.escapes??0} 次`:
+      denied?actor.denied+(complete?' 无尽模式已解锁。':''):approved
+      ? `${actor.name}拿着假条走了。想挑战下一位，可以再审这张。`
+      : `还差 ${Math.max(0,actor.goal-count)} 次。${actor.name}先溜去请假了，再试一轮？`;
+    $('result-score').textContent=count;
+    $('status').textContent=endless?'已结算':badge;
+    $('status').dataset.state='ready';
+    const next=$('next-actor');
+    next.hidden=!denied&&!endless;
+    next.dataset.action=endless||complete?'pick':'next';
+    next.textContent=endless?'换个角色':complete?'进入无尽模式':'请下一位进来';
+    $('replay').classList.toggle('retry-secondary',denied||endless);
+    $('replay').textContent=complete?'重新值班':endless?'再玩这位':denied?'重玩这位':'再挑战一次';
+    pendingIndex=stageIndex;
+    $('replay').dataset.restart=String(complete);
+    mood(denied?'sad':'happy',denied?'假条没有通过。':approved?'请假成功！':'本轮挑战已结束。');
+    if(denied)talk(actor.denied);
+    result.showModal();
+    (denied||endless?next:$('replay')).focus({preventScroll:true});
+  }
+  function showPicker(){
+    if(!unlocked||deadline||result.open||picker.open)return;
+    pickerReturn=document.activeElement;
+    const grid=$('picker-grid');
+    grid.replaceChildren();
+    applicants.forEach((actor,i)=>{
+      const button=document.createElement('button'),name=document.createElement('strong'),detail=document.createElement('small');
+      button.type='button';button.className='pick-card';button.dataset.actor=actor.id;
+      name.textContent=actor.name;
+      detail.textContent=`${actor.stars} · 纪录 ${endlessRows(actor)[0]?.escapes??0} 次`;
+      button.append(name,detail);
+      button.addEventListener('click',()=>{
+        if(mode==='story')storyIndex=stageIndex;
+        mode='endless';
+        pendingIndex=i;
+        pickerReturn=null;
+        picker.close();
+        next();
+      });
+      grid.append(button);
+    });
+    $('picker-story').hidden=mode!=='endless';
+    picker.showModal();
+    grid.firstElementChild.focus({preventScroll:true});
+  }
+  function next(){
+    const switched=pendingIndex!==stageIndex;
+    stageIndex=pendingIndex;
+    count=0;
+    $('status').textContent='待审批';
+    $('status').dataset.state='ready';
+    clock(duration*1000);
+    mood('neutral','申请人正在等你的决定。');
+    lastPoint=null;
+    resetButton();
+    showApplicant();
+    if(switched&&$('stage').getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:'instant'});
+    reject.focus({preventScroll:true});
+    if(reject.matches(':focus-visible'))scheduleFace();
+  }
+  function move(){
+    const old=reject.getBoundingClientRect(), approved=agree.getBoundingClientRect();
+    const vw=Math.min(innerWidth,visualViewport?.width??innerWidth),vh=Math.min(innerHeight,visualViewport?.height??innerHeight);
+    const actor=applicant(),narrow=vw<790;
+    const width=Math.max(101,Math.min(actor.width,slot.clientWidth*(1.14-stageIndex*.04),vw-18));
+    const height=53, inset=9;
+    const loX=inset,hiX=Math.max(loX,vw-width-inset),loY=inset,hiY=Math.max(loY,vh-height-inset);
+    const diagonal=Math.hypot(vw,vh);
+    const minTravel=Math.min(135,diagonal*(.09+stageIndex*.024));
+    const maxTravel=diagonal*(narrow?Math.max(.46,actor.range):actor.range);
+    let x=loX,y=loY,bestCandidate=Infinity;
+    for(let i=0;i<32;i++){
+      const tx=loX+Math.random()*(hiX-loX),ty=loY+Math.random()*(hiY-loY);
+      const covers=tx<approved.right+7&&tx+width>approved.left-7&&ty<approved.bottom+7&&ty+height>approved.top-7;
+      const distance=Math.hypot(tx+width/2-(old.x+old.width/2),ty+height/2-(old.y+old.height/2));
+      const cost=(covers?1e5:0)+Math.max(0,minTravel-distance,distance-maxTravel);
+      if(cost<bestCandidate){x=tx;y=ty;bestCandidate=cost;}
+      if(cost===0)break;
+    }
+    /* Previous default difficulty is reserved for the later applicants. */
+    let edge=false;
+    if(stageIndex>=2&&count>15&&Math.random()>(stageIndex===3?.71:.88)&&vw>240){
+      const peek=Math.max(49,Math.floor(width*.47));
+      const left=Math.random()<.5;
+      x=left?peek-width:vw-peek;
+      // Keep at least 44 visible pixels of the control at either edge.
+      edge=true;
+    }
+    const turn=motion.matches||edge?0:(Math.random()-.5)*(count>5?22:13);
+    const scale=motion.matches||edge||count<=5?1:.9+Math.random()*.14;
+    const start=runPose ?? {x:old.left+old.width/2,y:old.top+old.height/2,width:old.width,angle:0,scale:1};
+    const end={x:x+width/2,y:y+height/2,width,angle:turn,scale};
+    runTarget={...end,edge};
+    cancelAnimationFrame(runFrame);
+    runFrame=0;
+    cancelAnimationFrame(mouseFrame);
+    mouseFrame=0;
+    reject.classList.add('is-roaming');
+    reject.dataset.ink=count>10?String(1+Math.floor(Math.random()*3)):'1';
+    const draw=pose=>{
+      runPose=pose;
+      reject.style.setProperty('--run-width',pose.width+'px');
+      reject.style.left=(pose.x-pose.width/2)+'px';
+      reject.style.top=(pose.y-height/2)+'px';
+      reject.style.transform=`rotate(${pose.angle}deg) scale(${pose.scale})`;
+      // Sample the on-screen bounds after updating the moving control, even
+      // when the mouse has not moved at all.
+      updateExpression();
+    };
+    if(motion.matches){
+      draw(end);
+      return;
+    }
+    const dx=end.x-start.x,dy=end.y-start.y;
+    const travel=Math.hypot(dx,dy);
+    const flightTime=clip(actor.pace-52+travel*.15-count*.7,200,actor.pace);
+    const bow=Math.min(34,travel*.14)*(dy>0 ? 1 : -1);
+    const tilt=clip(dx*.045,-17,17);
+    const born=performance.now();
+    draw(start);
+    const fly=now=>{
+      const t=clip((now-born)/flightTime,0,1);
+      if(t===1){runFrame=0;draw(end);return;}
+      const eased=1-(1-t)**2.35;
+      const lift=Math.sin(Math.PI*t);
+      const nextWidth=mix(start.width,end.width,eased);
+      const pathX=mix(start.x,end.x,eased)+(travel ? -dy/travel*bow*lift : 0);
+      const pathY=mix(start.y,end.y,eased)+(travel ? dx/travel*bow*lift : 0)-(count>20 ? lift*9 : 0);
+      draw({x:clip(pathX,edge?Math.min(start.x,end.x):Math.min(nextWidth/2+3,start.x),
+                         edge?Math.max(start.x,end.x):Math.max(vw-nextWidth/2-3,start.x)),
+        y:clip(pathY,Math.min(height/2+3,start.y),Math.max(vh-height/2-3,start.y)),
+        width:nextWidth,angle:mix(start.angle,end.angle,eased)+tilt*lift,
+        scale:mix(start.scale,end.scale,eased)});
+      runFrame=requestAnimationFrame(fly);
+    };
+    runFrame=requestAnimationFrame(fly);
+  }
+  reject.addEventListener('click',event=>{
+    if(result.open)return;
+    if(deadline&&performance.now()>=deadline){tick();return;}
+    if(!deadline)start();
+    if(event.pointerType==='touch' || event.pointerType==='pen')lastPoint={x:event.clientX,y:event.clientY};
+    count++;
+    drawCount();
+    if(mode==='story'&&count>=applicant().goal){finish('deny');return;}
+    if(count===Math.ceil(applicant().goal/2))talk(applicant().aside);
+    mood('sad',`第 ${count} 次拒绝。它又跑啦！`);
+    $('hit-note').classList.add('show');
+    clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(()=>$('hit-note').classList.remove('show'),750);
+    move();
+  });
+  agree.addEventListener('click',()=>{if(deadline&&performance.now()>=deadline){tick();return;}finish('approve');});
+  $('replay').addEventListener('click',()=>{
+    if($('replay').dataset.restart==='true')pendingIndex=0;
+    result.close();
+  });
+  $('next-actor').addEventListener('click',()=>{
+    if($('next-actor').dataset.action==='pick')openPickerAfter=true;
+    else pendingIndex=stageIndex+1;
+    result.close();
+  });
+  result.addEventListener('close',()=>{
+    next();
+    if(openPickerAfter){openPickerAfter=false;showPicker();}
+  });
+  $('mode-entry').addEventListener('click',showPicker);
+  $('picker-close').addEventListener('click',()=>picker.close());
+  $('picker-story').addEventListener('click',()=>{
+    mode='story';
+    pendingIndex=storyIndex;
+    pickerReturn=null;
+    picker.close();
+    next();
+  });
+  picker.addEventListener('close',()=>{
+    if(pickerReturn?.isConnected)pickerReturn.focus({preventScroll:true});
+    pickerReturn=null;
+  });
+  result.addEventListener('click',e=>{
+    if(e.target!==result)return;
+    const r=result.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)result.close();
+  });
+  function fitRoaming(){
+    scheduleFace();
+    if(!deadline||!reject.classList.contains('is-roaming'))return;
+    const r=reject.getBoundingClientRect();
+    const w=Math.min(innerWidth,visualViewport?.width??innerWidth),h=Math.min(innerHeight,visualViewport?.height??innerHeight);
+    if(runTarget){
+      const {x,y,width}=runTarget;
+      if(x+width/2<44||x-width/2>w-44||y<26||y>h-26){move();return;}
+    }
+    if(!runFrame&&(r.right<44||r.left>w-44||r.top<0||r.bottom>h))move();
+  }
+  addEventListener('resize',fitRoaming,{passive:true});
+  visualViewport?.addEventListener('resize',fitRoaming,{passive:true});
+  document.addEventListener('visibilitychange',tick);
+  drawRecords();
+  showApplicant();
+})();
+</script>
 </body>
 </html>

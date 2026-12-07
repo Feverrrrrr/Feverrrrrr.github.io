@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>万剑归宗</title>
     <style>
         body { 
@@ -25,24 +26,40 @@
             border: 1px solid #ffd700; border-radius: 10px; overflow: hidden;
             transform: scaleX(-1); opacity: 0.3; box-shadow: 0 0 15px #ffd700;
         }
+        #info { top: max(16px,env(safe-area-inset-top)); left: 16px; right: 16px; max-width: 48rem; pointer-events: auto; }
+        #info details { max-width: 42rem; margin-top: 8px; }
+        #info p { margin-block: 7px; }
+        #status { color: #f5e5ba; max-width: 41rem; }
+        #controls { display:flex; flex-wrap:wrap; gap:8px; }
+        #controls button, #controls a { box-sizing:border-box; padding:8px 12px; min-height:44px; border:1px solid #a18444; border-radius:8px; background:#151923; color:#ffdd87; font:inherit; text-decoration:none; display:inline-flex; align-items:center; cursor:pointer; text-shadow:none; }
+        #controls :focus-visible, summary:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+        #gameCanvas { touch-action:none; }
+        #video-container { pointer-events:none; }
+        @media(max-width:600px) { #video-container { width:96px;height:72px;bottom:12px;right:12px; } }
     </style>
 </head>
 <body>
     <div id="info">
         <h2 style="margin:0">御万剑</h2>
-        <p style="font-size: 13px; opacity: 0.8; line-height: 1.4;">
+        <details><summary>手势说明</summary><p style="font-size: 13px; line-height: 1.5;">
             ● <b>食指</b>：寻踪 | <b>双指并拢</b>：万剑穿心 (极速)<br>
             ● <b>手掌虚握</b>：聚气合一 (掌心汇聚) | <b>五指张开</b>：剑盾守护<br>
             ● <b>手掌立起</b>：剑刃旋风 (垂直旋转) | <b>侧掌</b>：扇形齐发
-        </p>
+        </p></details>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="controls">
+          <button id="demoBtn" type="button">播放演示</button>
+          <button id="mouseBtn" type="button">鼠标 / 触屏</button>
+          <button id="cameraBtn" type="button">开启摄像头</button>
+          <a href="index.html#games">返回作品集</a>
+        </div>
     </div>
-    <div id="video-container">
-        <video id="webcam" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+    <div id="video-container" hidden>
+        <video id="webcam" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
     </div>
     <canvas id="gameCanvas"></canvas>
 
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
 
     <script>
         const canvas = document.getElementById('gameCanvas');
@@ -52,7 +69,6 @@
         let width, height, globalTick = 0;
         const swordCount = 150; 
         const swords = [];
-        let mouseControlActive = false;
         
         // 目标平滑系统
         let targetPos = { x: window.innerWidth/2, y: window.innerHeight/2 };
@@ -60,9 +76,10 @@
         let currentMode = "FREE"; 
 
         // --- 灵魂音效系统 ---
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioEngine = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
         function playWhoosh(speed) {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (!audioCtx || audioCtx.state !== 'running') return;
             const duration = 0.15;
             const bufferSize = audioCtx.sampleRate * duration;
             const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
@@ -198,6 +215,10 @@
         }
 
         function render() {
+            if ((inputMode === "paused" || (inputMode === "idle" && reduce.matches)) && globalTick > 0) {
+                requestAnimationFrame(render);
+                return;
+            }
             ctx.clearRect(0, 0, width, height);
             ctx.fillStyle = 'rgba(0, 0, 0, 0.05)'; 
             ctx.fillRect(0, 0, width, height);
@@ -206,15 +227,57 @@
             lerpPos.x += (targetPos.x - lerpPos.x) * 0.15;
             lerpPos.y += (targetPos.y - lerpPos.y) * 0.15;
 
+            if (inputMode === "demo") {
+                const t = (performance.now() - demoStarted) / 1000;
+                const modes = ["ORBIT", "GATHER", "SHIELD", "VORTEX", "FAN", "BURST"];
+                currentMode = modes[Math.floor(t / 2.8) % modes.length];
+                targetPos.x = width * (0.5 + 0.16 * Math.cos(t * 0.65));
+                targetPos.y = height * (0.61 + 0.10 * Math.sin(t * 0.80));
+            }
             globalTick++;
             swords.forEach(s => { s.update(); s.draw(); });
             requestAnimationFrame(render);
         }
 
-        const hands = new Hands({ locateFile: (f) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}` });
-        hands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+        const status = document.getElementById("status");
+        const videoBox = document.getElementById("video-container");
+        const demoBtn = document.getElementById("demoBtn");
+        const mouseBtn = document.getElementById("mouseBtn");
+        const cameraBtn = document.getElementById("cameraBtn");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+        let inputMode = "idle", demoStarted = 0, trackStream, tracker, pending = false, generation = 0;
 
-        hands.onResults(results => {
+        function stopStream() {
+            trackStream?.getTracks().forEach(track => track.stop());
+            trackStream = undefined;
+            videoElement.srcObject = null;
+            videoBox.hidden = true;
+        }
+        function setMode(mode, message) {
+            if (mode !== "camera") { generation++; stopStream(); }
+            inputMode = mode;
+            currentMode = "FREE";
+            demoStarted = performance.now();
+            demoBtn.textContent = mode === "demo" ? "暂停演示" : "播放演示";
+            cameraBtn.textContent = mode === "camera" ? "关闭摄像头" : "开启摄像头";
+            mouseBtn.setAttribute("aria-pressed", String(mode === "mouse"));
+            status.textContent = message;
+        }
+        function startDemo(message = "演示中 · 不使用摄像头") {
+            setMode("demo", message);
+        }
+        function enableSound() {
+            if (!AudioEngine) return;
+            try {
+                audioCtx ??= new AudioEngine();
+                audioCtx.resume().catch(() => {});
+            } catch {}
+        }
+        function makeTracker() {
+            tracker = new window.Hands({ locateFile: f => "https://cdn.jsdelivr.net/npm/@mediapipe/hands/" + f });
+            tracker.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+            tracker.onResults(results => {
+            if (inputMode !== "camera") return;
             if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
                 const lm = results.multiHandLandmarks[0];
                 const indexTip = lm[8], middleTip = lm[12], ringTip = lm[16], pinkyTip = lm[20], thumbTip = lm[4];
@@ -246,16 +309,56 @@
                 } else {
                     currentMode = "FREE";
                 }
-            } else if(!mouseControlActive) currentMode = "FREE";
+            } else currentMode = "FREE";
+            });
+        }
+        async function startCamera() {
+            if (inputMode === "camera") { setMode("idle", "摄像头已关闭。"); return; }
+            if (pending) return;
+            if (!navigator.mediaDevices?.getUserMedia || !window.Hands) {
+                startDemo("此浏览器暂时无法开启手势模式，已切换到演示。");
+                return;
+            }
+            pending = true;
+            cameraBtn.disabled = true;
+            const token = ++generation;
+            status.textContent = "正在等待摄像头授权…";
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+                if (token !== generation) { stream.getTracks().forEach(track => track.stop()); return; }
+                trackStream = stream;
+                videoElement.srcObject = stream;
+                await videoElement.play();
+                if (token !== generation) return;
+                if (!tracker) makeTracker();
+                videoBox.hidden = false;
+                setMode("camera", "手势模式已开启。把手放进画面试试。");
+                const step = async () => {
+                    if (inputMode !== "camera" || generation !== token) return;
+                    try { await tracker.send({ image: videoElement }); }
+                    catch { if (generation === token) startDemo("手势识别暂不可用，已切换到演示。"); return; }
+                    if (generation === token) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            } catch (error) {
+                if (token === generation) {
+                    let msg = "暂时无法开启摄像头，已切换到演示。";
+                    if (error.name === "NotFoundError") msg = "没检测到摄像头，已切换到演示。";
+                    if (error.name === "NotAllowedError") msg = "未获得摄像头权限，已切换到演示。";
+                    startDemo(msg);
+                }
+            } finally { pending = false; cameraBtn.disabled = false; }
+        }
+        demoBtn.addEventListener("click", () => inputMode === "demo" ? setMode("paused", "演示已暂停。") : startDemo());
+        mouseBtn.addEventListener("click", () => { enableSound(); setMode("mouse", "移动鼠标或在画面上滑动手指，让飞剑跟过来。"); });
+        cameraBtn.addEventListener("click", () => { enableSound(); startCamera(); });
+        canvas.addEventListener("pointermove", e => {
+            if (inputMode !== "mouse") return;
+            targetPos = {x:e.clientX, y:e.clientY}; currentMode = "ORBIT";
         });
-
-        new Camera(videoElement, {
-            onFrame: async () => { await hands.send({image: videoElement}); },
-            width: 640, height: 480
-        }).start();
-
-        window.addEventListener('mousemove', e => { if(mouseControlActive) { targetPos = {x: e.clientX, y: e.clientY}; currentMode = "ORBIT"; }});
-        window.addEventListener('click', () => { mouseControlActive = !mouseControlActive; if(!mouseControlActive) currentMode = "FREE"; });
+        window.addEventListener("pagehide", () => { generation++; stopStream(); });
+        if (new URLSearchParams(location.search).get("mode") === "demo" && !reduce.matches) startDemo();
+        else setMode("idle", "手势模式需要摄像头，也可以直接看演示或用鼠标、触屏。");
         window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
 
         width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight;

@@ -1,310 +1,211 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fever - 游戏开发者作品集</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fever 的游戏作品集。试玩手势御剑、坦克对战、雷暴战机和请个假。">
+<title>Fever · 游戏作品集</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <span class="logo-icon">🎮</span>
-                <span class="logo-text">Fever</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active">首页</a></li>
-                <li><a href="#about" class="nav-link">关于</a></li>
-                <li><a href="#games" class="nav-link">游戏作品</a></li>
-                <li><a href="#contact" class="nav-link">联系</a></li>
-            </ul>
-            <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
-                <i class="fas fa-moon"></i>
-            </button>
-            <button class="nav-toggle" id="navToggle" aria-label="导航菜单">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-    </nav>
-
-    <!-- 英雄区域 -->
-    <section class="hero" id="home">
-        <div class="hero-background">
-            <div class="particle" style="--x: 10%; --y: 20%; --size: 3px;"></div>
-            <div class="particle" style="--x: 50%; --y: 60%; --size: 5px;"></div>
-            <div class="particle" style="--x: 80%; --y: 30%; --size: 2px;"></div>
-            <div class="particle" style="--x: 30%; --y: 80%; --size: 4px;"></div>
-        </div>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge">游戏开发者</div>
-                <h1 class="hero-title">
-                    <span class="gradient-text">你好，我是 Fever</span>
-                </h1>
-                <p class="hero-subtitle">
-                    热爱创造有趣、创新的网页游戏。专注于将创意转化为交互式体验。
-                </p>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">4+</div>
-                        <div class="stat-label">游戏作品</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">代码实现</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">🎮</div>
-                        <div class="stat-label">游戏热爱</div>
-                    </div>
-                </div>
-                <div class="hero-actions">
-                    <a href="#games" class="btn btn-primary">
-                        <i class="fas fa-gamepad"></i> 查看作品
-                    </a>
-                    <a href="#about" class="btn btn-outline">
-                        <i class="fas fa-user"></i> 关于我
-                    </a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="game-console">
-                    <div class="console-screen">
-                        <div class="screen-content">
-                            <div class="pixel-art">👾</div>
-                            <div class="screen-text">正在开发中...</div>
-                        </div>
-                    </div>
-                    <div class="console-controls">
-                        <div class="control-btn"></div>
-                        <div class="control-btn"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 关于我区域 -->
-    <section class="about-section" id="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <span class="section-title-badge">关于我</span>
-                    游戏开发之旅
-                </h2>
-                <p class="section-subtitle">探索我的创作理念和技术栈</p>
-            </div>
-            <div class="about-content">
-                <div class="about-card">
-                    <div class="about-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3 class="about-card-title">技术栈</h3>
-                    <p class="about-card-text">
-                        熟练掌握HTML5、CSS3、JavaScript、Pygame等前端和游戏开发技术。
-                        专注于创造流畅的交互体验和视觉表现。
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">HTML5</span>
-                        <span class="tech-tag">CSS3</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Pygame</span>
-                        <span class="tech-tag">Canvas API</span>
-                        <span class="tech-tag">WebGL</span>
-                    </div>
-                </div>
-                <div class="about-card">
-                    <div class="about-icon">
-                        <i class="fas fa-gamepad"></i>
-                    </div>
-                    <h3 class="about-card-title">开发理念</h3>
-                    <p class="about-card-text">
-                        我相信游戏是艺术与技术的完美结合。每个项目都是一个新的挑战，
-                        旨在创造令人愉悦且富有创意的互动体验。
-                    </p>
-                    <div class="dev-principles">
-                        <div class="principle">
-                            <i class="fas fa-star"></i>
-                            <span>创意优先</span>
-                        </div>
-                        <div class="principle">
-                            <i class="fas fa-users"></i>
-                            <span>用户体验</span>
-                        </div>
-                        <div class="principle">
-                            <i class="fas fa-magic"></i>
-                            <span>视觉表现</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-card">
-                    <div class="about-icon">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <h3 class="about-card-title">未来规划</h3>
-                    <p class="about-card-text">
-                        计划探索更多游戏类型和技术，包括3D游戏开发、
-                        多人联机游戏和移动端游戏优化。
-                    </p>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span>更多游戏类型</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span>技术深度探索</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <span>社区分享</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 游戏作品区域 -->
-    <section class="games-section" id="games">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <span class="section-title-badge">作品展示</span>
-                    我的网页游戏
-                </h2>
-                <p class="section-subtitle">点击卡片直接体验游戏</p>
-            </div>
-            <div class="games-grid" id="gamesGrid">
-                <!-- 游戏卡片会通过JavaScript动态加载 -->
-            </div>
-        </div>
-    </section>
-
-    <!-- 联系区域 -->
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <span class="section-title-badge">保持联系</span>
-                    找到我
-                </h2>
-                <p class="section-subtitle">欢迎交流游戏开发心得</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <h3 class="contact-title">GitHub</h3>
-                    <p class="contact-text">
-                        查看我的所有项目和源代码
-                    </p>
-                    <a href="https://github.com/Feverrrrrr" class="contact-link" target="_blank">
-                        Feverrrrrr.github.io
-                    </a>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-share-alt"></i>
-                    </div>
-                    <h3 class="contact-title">分享作品</h3>
-                    <p class="contact-text">
-                        如果你喜欢我的游戏，欢迎分享给朋友
-                    </p>
-                    <div class="social-share">
-                        <button class="share-btn" data-platform="twitter">
-                            <i class="fab fa-twitter"></i>
-                        </button>
-                        <button class="share-btn" data-platform="facebook">
-                            <i class="fab fa-facebook"></i>
-                        </button>
-                        <button class="share-btn" data-platform="weibo">
-                            <i class="fab fa-weibo"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h3 class="contact-title">反馈建议</h3>
-                    <p class="contact-text">
-                        对游戏有任何建议或想合作开发？
-                    </p>
-                    <a href="mailto:danm18792@gmail.com" class="btn btn-outline">
-                        <i class="fas fa-paper-plane"></i> 发送邮件
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span class="logo-icon">🎮</span>
-                    <span class="logo-text">Fever</span>
-                    <p class="footer-tagline">用代码创造游戏世界</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4 class="footer-title">导航</h4>
-                        <a href="#home" class="footer-link">首页</a>
-                        <a href="#about" class="footer-link">关于</a>
-                        <a href="#games" class="footer-link">作品</a>
-                        <a href="#contact" class="footer-link">联系</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4 class="footer-title">技术</h4>
-                        <a href="#" class="footer-link">HTML5</a>
-                        <a href="#" class="footer-link">JavaScript</a>
-                        <a href="#" class="footer-link">Pygame</a>
-                        <a href="#" class="footer-link">Canvas</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="copyright">© 2026 Fever. 保留所有权利。 用 ❤️ 开发游戏</p>
-                <div class="footer-social">
-                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-codepen"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- 游戏详情模态框 -->
-    <div class="modal" id="gameModal">
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-body" id="modalBody">
-                <!-- 模态框内容会动态加载 -->
-            </div>
-        </div>
+<a class="skip" href="#main">跳到内容</a>
+<header class="header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Fever 首页"><span class="brand-mark" aria-hidden="true">F</span> FEVER<span class="brand-dot">.</span></a>
+    <nav aria-label="主导航"><a href="#games">作品</a><a href="#about">关于</a><a href="#contact">联系</a></nav>
+    <button id="themeToggle" class="theme" type="button" aria-label="切换到浅色主题" title="切换主题">☀</button>
+  </div>
+</header>
+<main id="main">
+<section class="wrap hero" id="home" aria-labelledby="intro">
+  <div class="intro">
+    <p class="hero-role">独立游戏开发者</p>
+    <div class="headline-puzzle">
+      <h1 id="intro" aria-label="你好，我是 Fever."><span class="title-letter">你</span><span class="title-letter">好</span><span class="title-letter">，</span><span class="title-letter">我</span><span class="title-letter">是</span><br><em><span class="title-letter">F</span><span class="title-letter">e</span><span class="title-letter">v</span><span class="title-letter">e</span><span class="title-letter">r</span><span class="title-letter">.</span><span class="hero-caret" aria-hidden="true"></span></em></h1>
+      <button type="button" class="puzzle-trigger" aria-label="开启标题拼字彩蛋" hidden></button>
     </div>
+    <p class="puzzle-credits" hidden><span class="puzzle-credit-type" aria-hidden="true"><span class="puzzle-credit-text"></span><span class="puzzle-credit-caret"></span></span></p>
+    <span class="puzzle-credit-announcement sr-only" role="status"></span>
+    <p class="lead">我做打开网页就能玩的小游戏。<br>有坦克、有战机，还有一招用手势使出来的万剑归宗。</p>
+    <a class="button primary" href="#games">浏览 4 款作品 <span aria-hidden="true">↓</span></a>
+  </div>
+  <article class="feature" aria-labelledby="feature-title">
+    <div class="feature-top"><span class="scene-label">精选作品</span></div>
+    <div class="feature-art"><img src="assets/54da52340f029c77fc153b09d250fe17_720.jpg" alt="" fetchpriority="high" width="1280" height="719"></div>
+    <div class="sword-scene" aria-hidden="true">
+      <svg class="sword-canvas" viewBox="0 0 480 220" focusable="false">
+        <defs>
+          <linearGradient id="blade" x1="0%" x2="100%" y1="0%" y2="100%">
+            <stop stop-color="#fff8dd"/><stop offset=".48" stop-color="#f9d79b"/><stop offset="1" stop-color="#93dffa"/>
+          </linearGradient>
+          <radialGradient id="sword-aura">
+            <stop stop-color="#fff1c8" stop-opacity=".7"/><stop offset=".3" stop-color="#f7bd72" stop-opacity=".28"/><stop offset="1" stop-color="#f7bd72" stop-opacity="0"/>
+          </radialGradient>
+          <g id="flying-blade">
+            <path d="M0 0 22-4 76-1 86 0 76 2 22 4Z" fill="url(#blade)"/>
+            <path d="M18-7l6 7-6 7M24 0H76" fill="none" stroke="#fff5dd" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M2 0h16" stroke="#eeb473" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <g class="sword-seal" transform="translate(260 110)">
+          <circle r="81" fill="url(#sword-aura)"/>
+          <circle r="35" fill="none" stroke="#ffe3ad" stroke-width=".9" opacity=".6"/>
+          <circle r="48" fill="none" stroke="#f7cf90" stroke-width=".7" stroke-dasharray="1 7" opacity=".7"/>
+          <path d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z" fill="#fff4d5"/>
+        </g>
+        <g class="sword-flier" data-dx="-252" data-dy="-54"><use href="#flying-blade" transform="translate(131 48) rotate(28)"/></g>
+        <g class="sword-flier" data-dx="235" data-dy="70"><use href="#flying-blade" transform="translate(394 163) rotate(205) scale(1.07)"/></g>
+        <g class="sword-flier" data-dx="-253" data-dy="24"><use href="#flying-blade" transform="translate(88 109) rotate(1) scale(1.35)"/></g>
+        <g class="sword-flier" data-dx="244" data-dy="-28"><use href="#flying-blade" transform="translate(426 95) rotate(175) scale(1.34)"/></g>
+        <g class="sword-flier" data-dx="-237" data-dy="50"><use href="#flying-blade" transform="translate(143 178) rotate(-31) scale(.98)"/></g>
+        <g class="sword-flier" data-dx="211" data-dy="-51"><use href="#flying-blade" transform="translate(363 38) rotate(143) scale(.96)"/></g>
+      </svg>
+    </div>
+    <div class="feature-copy">
+      <h2 id="feature-title">万剑归宗</h2>
+      <p class="feature-kicker">张掌成盾，虚握聚剑。</p>
+      <div class="feature-actions"><a class="button primary" href="剑来.html?mode=demo">看无摄像头演示 <span aria-hidden="true">↗</span></a><a class="button outline" href="剑来.html">手势试玩</a></div>
+    </div>
+  </article>
+</section>
+<section class="showcase" id="games" aria-labelledby="games-title">
+  <div class="showcase-stage">
+    <div class="wrap showcase-hud">
+      <div><h2 id="games-title">游戏作品</h2></div>
+      <a href="#all-games">全部作品 <span aria-hidden="true">↓</span></a>
+    </div>
+    <article class="game-chapter" aria-labelledby="chapter-1" style="--scene-base:#14233a">
+      <div class="game-backdrop" aria-hidden="true"><img src="assets/54da52340f029c77fc153b09d250fe17_720.jpg" alt="" decoding="async"></div>
+      <div class="wrap chapter-inner">
+        <div class="chapter-copy">
+          <p class="chapter-genre"><span class="scene-label">手势交互</span></p>
+          <h3 id="chapter-1">手控万剑归宗</h3>
+          <p class="chapter-summary">张开五指化为剑盾，虚握让飞剑聚到掌心。</p>
+          <div class="chapter-actions"><a class="button primary" href="剑来.html" aria-label="试玩手控万剑归宗">立即试玩 <span aria-hidden="true">↗</span></a><a class="button outline" href="剑来.html?mode=demo">无摄像头演示</a></div>
+        </div>
+      </div>
+    </article>
+    <article class="game-chapter" aria-labelledby="chapter-2" style="--scene-base:#161534">
+      <div class="game-backdrop" aria-hidden="true"><img src="assets/tank-game.png" alt="" decoding="async"></div>
+      <div class="wrap chapter-inner">
+        <div class="chapter-copy">
+          <p class="chapter-genre"><span class="scene-label">动作策略</span></p>
+          <h3 id="chapter-2">坦克对战</h3>
+          <p class="chapter-summary">开坦克绕开障碍，抓住对手露出破绽的瞬间。</p>
+          <div class="chapter-actions"><a class="button primary" href="tank.html" aria-label="试玩坦克对战">立即试玩 <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </article>
+    <article class="game-chapter" aria-labelledby="chapter-3" style="--scene-base:#354b40">
+      <div class="game-backdrop" aria-hidden="true"><img src="assets/leave-game-cover.svg" alt="" decoding="async"></div>
+      <div class="wrap chapter-inner">
+        <div class="chapter-copy">
+          <p class="chapter-genre"><span class="scene-label">休闲益智</span></p>
+          <h3 id="chapter-3">请个假</h3>
+          <p class="chapter-summary">这次你来当老师。面对学生五花八门的请假理由，你会怎么选？</p>
+          <div class="chapter-actions"><a class="button primary" href="请个假.html" aria-label="试玩请个假">立即试玩 <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </article>
+    <article class="game-chapter" aria-labelledby="chapter-4" style="--scene-base:#0c2944">
+      <div class="game-backdrop" aria-hidden="true"><img src="assets/aircraft-game.png" alt="" decoding="async"></div>
+      <div class="wrap chapter-inner">
+        <div class="chapter-copy">
+          <p class="chapter-genre"><span class="scene-label">飞行射击</span></p>
+          <h3 id="chapter-4">雷暴战机</h3>
+          <p class="chapter-summary">驾驶战机穿过雷暴，闪过障碍，在追击中迎战敌机。</p>
+          <div class="chapter-actions"><a class="button primary" href="雷暴战机.html" aria-label="试玩雷暴战机">立即试玩 <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="wrap games games-finale" id="all-games" aria-labelledby="all-games-title">
+  <div class="section-head"><h2 id="all-games-title">全部作品</h2><span class="games-total">· 4 款</span></div>
+  <div class="game-grid">
+    <article class="card"><a class="cover" href="剑来.html" tabindex="-1" aria-hidden="true"><img src="assets/54da52340f029c77fc153b09d250fe17_720.jpg" alt="" loading="lazy" width="1280" height="719"></a><div class="card-copy"><h3>手控万剑归宗</h3><p class="card-tag">手势交互</p><p class="card-desc">张掌成盾，虚握聚剑。</p><a class="card-link" href="剑来.html" aria-label="试玩手控万剑归宗"><span class="try-face" lang="en">TRY</span></a></div></article>
+    <article class="card"><a class="cover" href="tank.html" tabindex="-1" aria-hidden="true"><img src="assets/tank-game.png" alt="" loading="lazy" width="2535" height="1400"></a><div class="card-copy"><h3>坦克对战</h3><p class="card-tag">动作策略</p><p class="card-desc">绕开障碍，找准角度再开火。</p><a class="card-link" href="tank.html" aria-label="试玩坦克对战"><span class="try-face" lang="en">TRY</span></a></div></article>
+    <article class="card"><a class="cover" href="请个假.html" tabindex="-1" aria-hidden="true"><img src="assets/leave-game-cover.svg" alt="" loading="lazy" width="1600" height="960"></a><div class="card-copy"><h3>请个假</h3><p class="card-tag">休闲益智</p><p class="card-desc">今天你当老师，准不准假由你决定。</p><a class="card-link" href="请个假.html" aria-label="试玩请个假"><span class="try-face" lang="en">TRY</span></a></div></article>
+    <article class="card"><a class="cover" href="雷暴战机.html" tabindex="-1" aria-hidden="true"><img src="assets/aircraft-game.png" alt="" loading="lazy" width="2538" height="1403"></a><div class="card-copy"><h3>雷暴战机</h3><p class="card-tag">飞行射击</p><p class="card-desc">穿过雷暴，躲开障碍，迎战敌机。</p><a class="card-link" href="雷暴战机.html" aria-label="试玩雷暴战机"><span class="try-face" lang="en">TRY</span></a></div></article>
+  </div>
+</section>
+<section class="wrap about profile-section" id="about" aria-labelledby="about-title">
+  <header class="profile-heading">
+    <div class="profile-title"><span class="profile-label">关于我</span><h2 id="about-title">游戏开发之旅</h2></div>
+    <p>我是 Fever，喜欢做打开网页就能玩的小游戏。</p>
+  </header>
+  <div class="profile-grid">
+    <article class="profile-card">
+      <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span>
+      <h3 id="about-tools-title">技术栈</h3>
+      <p>网页小游戏用 HTML、CSS、JavaScript，也会用 Pygame 做原型。想做手势或画面特效时，就用上 Canvas 和 WebGL。</p>
+      <ul class="tags" aria-labelledby="about-tools-title"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Pygame</li><li>Canvas</li><li>WebGL</li></ul>
+    </article>
+    <article class="profile-card">
+      <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10c3 0 4 2 5 7l.2 1.1c.4 2.7-2 4-3.7 2.6L16 15H8l-2.5 2.7c-1.7 1.4-4.1.1-3.7-2.6L2 14c1-5 2-7 5-7Zm0 3v4m-2-2h4m7-1h.01m2 2h.01"/></svg></span>
+      <h3>开发理念</h3>
+      <p>我喜欢把一个小点子做成能上手的东西：用手势御剑，或者追一个会逃跑的拒绝按钮。</p>
+      <ul class="profile-list"><li>先把玩法做有趣</li><li>操作尽量一试就懂</li><li>给细节留一点惊喜</li></ul>
+    </article>
+    <article class="profile-card">
+      <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 14c4-2 8-6 8-11-5 0-9 4-11 8l3 3Zm-3-3H6l-4 4 6 1m5-2v4l-4 4-1-6m8-8h.01M4 20l2-2"/></svg></span>
+      <h3>未来规划</h3>
+      <p>先把手上的作品打磨好，再试着做些新玩法，让朋友在手机上也能一起玩。</p>
+      <ul class="profile-list"><li>打磨现有小游戏</li><li>改善手机端操作</li><li>探索多人联机玩法</li></ul>
+    </article>
+  </div>
+</section>
+<section class="wrap contact profile-section" id="contact" aria-labelledby="contact-title">
+  <header class="profile-heading">
+    <div class="profile-title"><span class="profile-label">保持联系</span><h2 id="contact-title">找到我</h2></div>
+    <p>欢迎交流游戏开发心得。</p>
+  </header>
+  <div class="profile-grid">
+    <article class="profile-card">
+      <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span>
+      <h3>GitHub</h3>
+      <p>看看这个作品集的源代码。</p>
+      <div class="profile-action"><a class="button outline" href="https://github.com/Feverrrrrr/Feverrrrrr.github.io" target="_blank" rel="noopener noreferrer">查看仓库 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="profile-card">
+      <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8 11 8-5m-8 7 8 5"/></svg></span>
+      <h3>分享作品</h3>
+      <p>喜欢的话，把这个试玩站分享给朋友。</p>
+      <div class="profile-action share-actions" role="group" aria-label="分享网站">
+        <a class="share-link share-x" href="https://x.com/intent/tweet?url=https%3A%2F%2Ffeverrrrrr.github.io%2F&amp;text=Fever%20%C2%B7%20%E6%B8%B8%E6%88%8F%E4%BD%9C%E5%93%81%E9%9B%86" target="_blank" rel="noopener noreferrer" aria-label="分享到 X" title="分享到 X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.189L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.469l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg></a>
+        <a class="share-link share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffeverrrrrr.github.io%2F" target="_blank" rel="noopener noreferrer" aria-label="分享到 Facebook" title="分享到 Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 23v-9h3l.46-3.56H14V8.17c0-1.03.29-1.73 1.76-1.73h1.89V3.26a25.3 25.3 0 0 0-2.75-.14c-2.73 0-4.6 1.66-4.6 4.72v2.6H7.22V14h3.08v9Z"/></svg></a>
+        <a class="share-link share-weibo" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Ffeverrrrrr.github.io%2F&amp;title=Fever%20%C2%B7%20%E6%B8%B8%E6%88%8F%E4%BD%9C%E5%93%81%E9%9B%86" target="_blank" rel="noopener noreferrer" aria-label="分享到微博" title="分享到微博"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 9.1c-.5-.16-.72-.25-.56-.89.29-1.2.14-2.24-.5-2.81-.88-.81-2.67-.69-4.39.1-.62.26-.68.06-.61-.36.12-1.04-.03-1.9-.58-2.34C11.5 1.59 7.77 3 4.78 5.93 1.94 8.68.4 11.43.6 14.1c.26 3.64 5 6.32 10.53 5.92 5.52-.42 10.53-3.37 10.29-7.09-.1-1.7-.95-3.29-1.82-3.83Zm-9.05 8.92c-3.76.36-7.07-.98-7.26-3.09-.2-2.1 2.63-4.13 6.4-4.5 3.77-.35 7.04.98 7.24 3.1.21 2.09-2.61 4.12-6.38 4.49Z"/><ellipse cx="10.1" cy="14.2" rx="3" ry="2" transform="rotate(-15 10.1 14.2)"/><path d="M18.2 1.55a.77.77 0 1 1 .04-1.54 5.82 5.82 0 0 1 5.74 5.9.77.77 0 0 1-1.54-.03 4.28 4.28 0 0 0-4.24-4.33Z"/></svg></a>
+      </div>
+    </article>
+    <article class="profile-card">
+      <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+      <h3>反馈建议</h3>
+      <p>遇到了问题、有玩法建议，或者想合作开发？</p>
+      <div class="profile-action"><a class="button outline" href="mailto:danm18792@gmail.com">发送邮件 <span aria-hidden="true">↗</span></a></div>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-intro">
+      <p>网页小游戏</p>
+    </div>
+    <div class="footer-stage">
+      <div class="footer-wordmark" role="img" aria-label="Fever"><span aria-hidden="true">F</span><span aria-hidden="true">E</span><span aria-hidden="true">V</span><span aria-hidden="true">E</span><span aria-hidden="true">R</span><span aria-hidden="true">.</span></div>
+    </div>
+    <div class="footer-end"><span>© 2026 Fever</span><a href="#games">浏览游戏 <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <a class="back-to-top" href="#top" aria-label="回到顶部" title="回到顶部">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</footer>
+<aside class="puzzle-tray" id="puzzle-tray" aria-label="标题彩蛋" hidden>
+  <button type="button" class="puzzle-exit" aria-label="退出彩蛋">×</button>
+  <span class="puzzle-count sr-only" aria-live="polite">0 / 11</span>
+  <div class="puzzle-pieces" aria-label="掉落的字"></div>
+</aside>
 
-    <!-- 返回顶部按钮 -->
-    <button class="back-to-top" id="backToTop">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <script src="js/script.js"></script>
 </body>
 </html>
