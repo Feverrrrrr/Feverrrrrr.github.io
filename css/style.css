@@ -194,6 +194,18 @@ button {
     color:transparent;
   }
 }
+/* Some mobile browsers lose the text mask across positioned spans. */
+@media (max-width:650px), (pointer:coarse) {
+  .intro h1 {
+    background:none;
+    color:var(--title-start);
+  }
+  @supports (color:color-mix(in srgb, black, white)) {
+    .headline-puzzle:not(.is-playing) .title-letter {
+      color:var(--piece-shade,inherit);
+    }
+  }
+}
 @media (forced-colors:active) {
   .intro h1 { background:none; color:CanvasText; }
   .hero-caret { background:CanvasText; animation:none; }
